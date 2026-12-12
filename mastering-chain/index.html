@@ -150,7 +150,7 @@ footer p{margin:0 0 6px}
 <section class="chain" id="chain">
  <div class="wrap">
   <h2>Ten processors and four tools, in signal order</h2>
-  <p>The tabs follow the order your mix travels through the plugin, then the listening and metering tools. Pick a stage to see its screen. 16 screens in all.</p>
+  <p>The tabs follow the order your mix travels through the plugin, then the listening and metering tools. Pick a stage to see its screen. 17 screens in all.</p>
 
   <div class="flow" role="tablist" aria-label="Processing stages"></div>
 
@@ -169,7 +169,7 @@ footer p{margin:0 0 6px}
 <section class="section" id="screens">
  <div class="wrap">
   <h2>Every screen</h2>
-  <p>All 16 screens of the plugin. Tap one to see it full size.</p>
+  <p>All 17 screens of the plugin. Tap one to see it full size.</p>
   <div class="gallery" id="gallery"></div>
  </div>
  <dialog id="zoom" aria-label="Screen full size"><form method="dialog"><button class="close" aria-label="Close">×</button></form><img id="zoom-img" src="" alt=""><p id="zoom-cap"></p></dialog>
@@ -282,7 +282,7 @@ const btns=STAGES.map((s,i)=>{
   b.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=(i+(e.key==="ArrowRight"?1:STAGES.length-1))%STAGES.length;show(n,true);btns[n].focus();}};
   flow.appendChild(b);return b;
 });
-const FACES={eq:[["eq","Dynamic EQ and analyser"]],smooth:[["smooth","Resonance smoothing"]],promb:[["promb","Multiband dynamics"]],passive:[["passive","Passive EQ"]],ssl:[["ssl","Bus compressor"]],master:[["master","Dual-stage compressor"]],tape:[["tape","102 tape machine"]],imager:[["imager-arc","Vectorscope · ARC"],["imager-dots","Vectorscope · DOTS"],["imager-liss","Vectorscope · LISS"]],clip:[["clip","Soft clipper"]],limit:[["limit","True-peak limiter"]],tonal:[["tonal","Tonal balance"]],ab:[["ab","Reference A/B"]],check:[["check","Playback checker"]],loud:[["loud","Loudness meter"]]};
+const FACES={eq:[["eq","Dynamic EQ and analyser"]],smooth:[["smooth","Resonance smoothing"]],promb:[["promb","Multiband dynamics"]],passive:[["passive","Passive EQ"]],ssl:[["ssl","Bus compressor"]],master:[["master","Dual-stage compressor"]],tape:[["tape","102 tape machine"],["tube","H2 tube amp"]],imager:[["imager-arc","Vectorscope · ARC"],["imager-dots","Vectorscope · DOTS"],["imager-liss","Vectorscope · LISS"]],clip:[["clip","Soft clipper"]],limit:[["limit","True-peak limiter"]],tonal:[["tonal","Tonal balance"]],ab:[["ab","Reference A/B"]],check:[["check","Playback checker"]],loud:[["loud","Loudness meter"]]};
 Object.values(FACES).flat().forEach(([f])=>{const im=new Image();im.src=`img/${f}.webp`;});
 const views=document.getElementById("views");
 function showFace(f,cap,s){face.src=`img/${f}.webp`;face.alt=`Hannibal Mastering Chain, ${s.name}: ${cap}`;views.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));}
