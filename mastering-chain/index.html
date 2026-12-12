@@ -139,9 +139,10 @@ footer p{margin:0 0 6px}
     <div class="buy-row">
       <div class="price"><sup>$</sup>30</div>
       <a class="btn buy" href="#buy" aria-disabled="true">Coming soon</a>
-      <a class="btn ghost demo" href="#" hidden download>Free demo</a>
+      <a class="btn ghost demo demo-win" href="#" hidden download>Free demo · Windows</a>
+      <a class="btn ghost demo demo-mac" href="#" hidden download>Free demo · macOS</a>
     </div>
-    <p class="note">Windows · VST3 64-bit · Standalone app included · The demo mutes for 2 seconds every minute until unlocked</p>
+    <p class="note" id="formats-note">Windows · VST3 64-bit · Standalone app included · The demo mutes for 2 seconds every minute until unlocked</p>
   </div>
   <div class="hero-shot"><img src="img/limit.webp" width="1220" height="860" alt="Hannibal Mastering Chain true-peak limiter with its scrolling gain reduction display"></div>
 </section>
@@ -179,16 +180,17 @@ footer p{margin:0 0 6px}
   <div>
     <h2>Specifications</h2>
     <dl class="specs">
-      <dt>Format</dt><dd>VST3 (64-bit) and standalone app</dd>
+      <dt>Format</dt><dd id="spec-format">VST3 (64-bit) and standalone app</dd>
       <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
       <dt>Host</dt><dd>Any VST3 host on Windows</dd>
-      <dt>macOS</dt><dd>In preparation (AU and VST3)</dd>
+      <dt>macOS</dt><dd id="spec-mac">In preparation (AU and VST3)</dd>
+      <dt>Pro Tools</dt><dd id="spec-aax">AAX coming soon, included with your licence</dd>
       <dt>Presets</dt><dd>14 factory mastering chains, presets for each module and your own presets</dd>
       <dt>Workflow</dt><dd>A/B compare, undo / redo, bypass, mono check</dd>
       <dt>Meters</dt><dd>Always-visible strip: tonal balance, stereo image, loudness and dynamics</dd>
       <dt>Controls</dt><dd>Curves and bands adjusted directly with the mouse, double-click to reset</dd>
       <dt>Demo</dt><dd>Every feature, with 2 seconds of silence each minute until you enter your key</dd>
-      <dt>Licence</dt><dd>One user, your own computers. Offline activation, no account needed.</dd>
+      <dt>Licence</dt><dd>One user, your own computers. One purchase unlocks every format of this plugin, on Windows and macOS (and AAX when available). Offline activation, no account needed.</dd>
     </dl>
   </div>
   <div>
@@ -214,7 +216,8 @@ footer p{margin:0 0 6px}
   <div class="buy-row" style="margin-top:22px">
     <div class="price"><sup>$</sup>30</div>
     <a class="btn buy" href="#buy" aria-disabled="true">Coming soon</a>
-      <a class="btn ghost demo" href="#" hidden download>Free demo</a>
+      <a class="btn ghost demo demo-win" href="#" hidden download>Free demo · Windows</a>
+      <a class="btn ghost demo demo-mac" href="#" hidden download>Free demo · macOS</a>
   </div>
   <p class="note" id="buy-note">Sales open shortly. Payment through PayPal, by PayPal balance or card. Your download link is sent by email within 24 hours of payment.</p>
  </div>
@@ -303,12 +306,22 @@ STAGES.forEach(st=>FACES[st.id].forEach(([f,cap])=>{const b=document.createEleme
 zoom.addEventListener("click",e=>{if(e.target===zoom)zoom.close();});
 
 /* Settings: PayPal payment link, demo download page and contact address. */
+/* Réglages de vente de ce produit (un produit = un paiement, une licence, tous ses formats). */
+const PRODUCT="Mastering Chain";
 const PAYPAL_URL="https://www.paypal.me/hannibalcontrol/30USD";
-const DEMO_URL="";   /* à remplir quand l'installateur démo Mastering sera en ligne : "../download/Hannibal-Mastering-Chain-Windows-Setup.exe" */
+const DEMO_WIN="";   /* installateur démo Windows (VST3 + Standalone) */
+const DEMO_MAC="";   /* installateur démo macOS signé et notarisé (VST3 + AU + Standalone), à renseigner au lancement Mac */
+const AAX_READY=false;   /* passer à true quand l'AAX est validé : le même achat et la même clé le débloquent */
 const CONTACT_EMAIL="hannibalaudiocontrol@gmail.com";
-if(DEMO_URL){document.querySelectorAll(".demo").forEach(a=>{a.href=DEMO_URL;a.hidden=false;});}
+const setDemo=(cls,url)=>{if(url)document.querySelectorAll(cls).forEach(a=>{a.href=url;a.hidden=false;});};
+setDemo(".demo-win",DEMO_WIN); setDemo(".demo-mac",DEMO_MAC);
+const fmts=["VST3"].concat(DEMO_MAC?["AU"]:[],AAX_READY?["AAX"]:[]);
+document.getElementById("spec-format").textContent=fmts.join(", ")+" (64-bit) and standalone app";
+document.getElementById("spec-mac").textContent=DEMO_MAC?"macOS 11 or later, Intel and Apple Silicon (VST3, AU, standalone)":"In preparation (AU and VST3)";
+document.getElementById("spec-aax").textContent=AAX_READY?"AAX Native, Windows and macOS":"AAX coming soon, included with your licence";
+document.getElementById("formats-note").textContent=(DEMO_MAC?"Windows and macOS":"Windows")+" · "+fmts.join(" · ")+" · Standalone app included · The demo mutes for 2 seconds every minute until unlocked";
 if(PAYPAL_URL){document.querySelectorAll(".buy").forEach(a=>{a.href=PAYPAL_URL;a.target="_blank";a.rel="noopener";a.removeAttribute("aria-disabled");a.textContent="Buy with PayPal";});
-  document.getElementById("buy-note").textContent=DEMO_URL?"Pay with PayPal (balance or card) and write Mastering Chain in the payment note. Your personal licence key is sent to your PayPal email within 24 hours. It unlocks the free demo: no reinstall needed.":"Pay with PayPal (balance or card) and write Mastering Chain in the payment note. Your download link and personal licence key are sent to your PayPal email within 24 hours.";}
+  document.getElementById("buy-note").textContent="Pay with PayPal (balance or card) and write "+PRODUCT+" in the payment note. Your personal licence key is sent to your PayPal email within 24 hours. One purchase unlocks every format of "+PRODUCT+" on Windows and macOS"+(AAX_READY?", AAX included":", AAX included when available")+". "+((DEMO_WIN||DEMO_MAC)?"It unlocks the free demo: no reinstall needed.":"The download link comes with your key.");}
 if(CONTACT_EMAIL){const m=document.getElementById("mail");m.href="mailto:"+CONTACT_EMAIL;m.textContent=CONTACT_EMAIL;document.getElementById("mail-line").hidden=false;}
 </script>
 </body>
