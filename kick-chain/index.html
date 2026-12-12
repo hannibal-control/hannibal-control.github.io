@@ -149,8 +149,8 @@ footer p{margin:0 0 6px}
 
 <section class="chain" id="chain">
  <div class="wrap">
-  <h2>Eleven stages, in signal order</h2>
-  <p>The tabs follow the order the kick travels through the plugin. Pick a stage to see its screens. 12 screens in all.</p>
+  <h2>Twelve stages, in signal order</h2>
+  <p>The tabs follow the order the kick travels through the plugin. Pick a stage to see its screens. 13 screens in all.</p>
 
   <div class="flow" role="tablist" aria-label="Processing stages"></div>
 
@@ -169,7 +169,7 @@ footer p{margin:0 0 6px}
 <section class="section" id="screens">
  <div class="wrap">
   <h2>Every screen</h2>
-  <p>All 12 screens of the plugin. Tap one to see it full size.</p>
+  <p>All 13 screens of the plugin. Tap one to see it full size.</p>
   <div class="gallery" id="gallery"></div>
  </div>
  <dialog id="zoom" aria-label="Screen full size"><form method="dialog"><button class="close" aria-label="Close">×</button></form><img id="zoom-img" src="" alt=""><p id="zoom-cap"></p></dialog>
@@ -262,6 +262,8 @@ const STAGES = [
   pts:["X/Y pad for cutoff and resonance","Low pass, high pass, band, notch and peak; clean, ladder or acid","Envelope and tempo-synced LFO"]},
  {id:"fx", c:"#3dffb4", name:"FX", insp:"Effects that leave the attack untouched.",
   pts:["Techno rumble, reverb and tempo-synced delay","Pitch drop, stutter and gate (build or roll), crush","Before or after the clipper, with ducking and low cut"]},
+ {id:"duck", c:"#3deed8", name:"Duck", insp:"A sidechain shaper that trims the kick's tail and keeps its attack.",
+  pts:["16 curve shapes: duck, sub, trim, reverse and rhythm","Lengths from 1/8 to a full bar, triggered by tempo sync, MIDI or audio","Mix from 0 to 100 %, off by default with no added latency"]},
  {id:"clip", c:"#3dd8ff", name:"Clip", insp:"Three-band clipper for loudness without losing the click.",
   pts:["Body, knock and click clipped separately","Final ceiling, oversampled ×4","Shows how much each band is clipped"]},
  {id:"out", c:"#6aa8ff", name:"Out", insp:"Club-ready output checks.",
@@ -278,7 +280,7 @@ const btns=STAGES.map((s,i)=>{
   b.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=(i+(e.key==="ArrowRight"?1:STAGES.length-1))%STAGES.length;show(n,true);btns[n].focus();}};
   flow.appendChild(b);return b;
 });
-const FACES={"clean": [["clean", "Clean-up and gate"]], "tune": [["tune", "Tuner and note"]], "punch": [["punch", "Transient shaper"]], "eq": [["eq-dynamic", "Dynamic band editing"], ["eq-curve", "EQ curve and analyser"]], "comp": [["comp", "FET and tube"]], "sat": [["sat", "Saturation colours"]], "sub": [["sub", "Tuned sub layer"]], "filter": [["filter", "X/Y filter"]], "fx": [["fx", "Rumble, reverb, delay and more"]], "clip": [["clip", "Three-band clipper"]], "out": [["out", "Output and meters"]]};
+const FACES={"clean": [["clean", "Clean-up and gate"]], "tune": [["tune", "Tuner and note"]], "punch": [["punch", "Transient shaper"]], "eq": [["eq-dynamic", "Dynamic band editing"], ["eq-curve", "EQ curve and analyser"]], "comp": [["comp", "FET and tube"]], "sat": [["sat", "Saturation colours"]], "sub": [["sub", "Tuned sub layer"]], "filter": [["filter", "X/Y filter"]], "fx": [["fx", "Rumble, reverb, delay and more"]], "duck": [["duck", "Sidechain shaper and curves"]], "clip": [["clip", "Three-band clipper"]], "out": [["out", "Output and meters"]]};
 Object.values(FACES).flat().forEach(([f])=>{const im=new Image();im.src=`img/${f}.webp`;});
 const views=document.getElementById("views");
 function showFace(f,cap,s){face.src=`img/${f}.webp`;face.alt=`Hannibal Kick Chain, ${s.name}: ${cap}`;views.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));}

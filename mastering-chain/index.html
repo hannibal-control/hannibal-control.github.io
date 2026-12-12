@@ -144,18 +144,18 @@ footer p{margin:0 0 6px}
     </div>
     <p class="note" id="formats-note">Windows · VST3 64-bit · Standalone app included · The demo mutes for 2 seconds every minute until unlocked</p>
   </div>
-  <div class="hero-shot"><img src="img/limit.webp" width="1220" height="860" alt="Hannibal Mastering Chain true-peak limiter with its scrolling gain reduction display"></div>
+  <div class="hero-shot"><img src="img/limit.webp" width="1520" height="716" alt="Hannibal Mastering Chain true-peak limiter with its scrolling gain reduction display"></div>
 </section>
 
 <section class="chain" id="chain">
  <div class="wrap">
   <h2>Ten processors and four tools, in signal order</h2>
-  <p>The tabs follow the order your mix travels through the plugin, then the listening and metering tools. Pick a stage to see its screen. 15 screens in all.</p>
+  <p>The tabs follow the order your mix travels through the plugin, then the listening and metering tools. Pick a stage to see its screen. 16 screens in all.</p>
 
   <div class="flow" role="tablist" aria-label="Processing stages"></div>
 
   <div class="stage">
-    <div><figure><img id="face" src="img/eq.webp" width="1220" height="860" alt=""></figure>
+    <div><figure><img id="face" src="img/eq.webp" width="1520" height="716" alt=""></figure>
     <div class="views" id="views" aria-label="Screens of this stage"></div></div>
     <div class="detail" role="tabpanel" aria-live="polite">
       <h3 id="d-name"></h3>
@@ -169,7 +169,7 @@ footer p{margin:0 0 6px}
 <section class="section" id="screens">
  <div class="wrap">
   <h2>Every screen</h2>
-  <p>All 15 screens of the plugin. Tap one to see it full size.</p>
+  <p>All 16 screens of the plugin. Tap one to see it full size.</p>
   <div class="gallery" id="gallery"></div>
  </div>
  <dialog id="zoom" aria-label="Screen full size"><form method="dialog"><button class="close" aria-label="Close">×</button></form><img id="zoom-img" src="" alt=""><p id="zoom-cap"></p></dialog>
@@ -282,7 +282,7 @@ const btns=STAGES.map((s,i)=>{
   b.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=(i+(e.key==="ArrowRight"?1:STAGES.length-1))%STAGES.length;show(n,true);btns[n].focus();}};
   flow.appendChild(b);return b;
 });
-const FACES={eq:[["eq","Dynamic EQ and analyser"]],smooth:[["smooth","Resonance smoothing"]],promb:[["promb","Multiband dynamics"]],passive:[["passive","Passive EQ"]],ssl:[["ssl","Bus compressor"]],master:[["master","Dual-stage compressor"]],tape:[["tape","102 tape machine"],["tube","H2 tube amp"]],imager:[["imager","Multiband imager"]],clip:[["clip","Soft clipper"]],limit:[["limit","True-peak limiter"]],tonal:[["tonal","Tonal balance"]],ab:[["ab","Reference A/B"]],check:[["check","Playback checker"]],loud:[["loud","Loudness meter"]]};
+const FACES={eq:[["eq","Dynamic EQ and analyser"]],smooth:[["smooth","Resonance smoothing"]],promb:[["promb","Multiband dynamics"]],passive:[["passive","Passive EQ"]],ssl:[["ssl","Bus compressor"]],master:[["master","Dual-stage compressor"]],tape:[["tape","102 tape machine"]],imager:[["imager-arc","Vectorscope · ARC"],["imager-dots","Vectorscope · DOTS"],["imager-liss","Vectorscope · LISS"]],clip:[["clip","Soft clipper"]],limit:[["limit","True-peak limiter"]],tonal:[["tonal","Tonal balance"]],ab:[["ab","Reference A/B"]],check:[["check","Playback checker"]],loud:[["loud","Loudness meter"]]};
 Object.values(FACES).flat().forEach(([f])=>{const im=new Image();im.src=`img/${f}.webp`;});
 const views=document.getElementById("views");
 function showFace(f,cap,s){face.src=`img/${f}.webp`;face.alt=`Hannibal Mastering Chain, ${s.name}: ${cap}`;views.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));}
@@ -291,7 +291,7 @@ function show(i){
   btns.forEach((b,k)=>{b.setAttribute("aria-selected",k===i);b.tabIndex=k===i?0:-1;});
   document.documentElement.style.setProperty("--accent",s.c);
   const fs=FACES[s.id];
-  views.innerHTML=fs.length>1?fs.map(([f,cap])=>`<button type="button" data-f="${f}" aria-pressed="false"><img src="img/${f}.webp" alt="" width="1220" height="860"><span>${cap}</span></button>`).join(""):"";
+  views.innerHTML=fs.length>1?fs.map(([f,cap])=>`<button type="button" data-f="${f}" aria-pressed="false"><img src="img/${f}.webp" alt="" width="1520" height="716"><span>${cap}</span></button>`).join(""):"";
   views.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>showFace(fs[k][0],fs[k][1],s));
   showFace(fs[0][0],fs[0][1],s);
   dn.textContent=s.name; di.textContent=s.insp;
@@ -300,7 +300,7 @@ function show(i){
 show(0);
 const gal=document.getElementById("gallery"),zoom=document.getElementById("zoom");
 STAGES.forEach(st=>FACES[st.id].forEach(([f,cap])=>{const b=document.createElement("button");b.type="button";
- b.innerHTML=`<img src="img/${f}.webp" width="1220" height="860" loading="lazy" alt="Hannibal Mastering Chain, ${st.name}: ${cap}"><span>${cap}<small>${st.name}</small></span>`;
+ b.innerHTML=`<img src="img/${f}.webp" width="1520" height="716" loading="lazy" alt="Hannibal Mastering Chain, ${st.name}: ${cap}"><span>${cap}<small>${st.name}</small></span>`;
  b.onclick=()=>{document.getElementById("zoom-img").src=`img/${f}.webp`;document.getElementById("zoom-img").alt=`${st.name}: ${cap}`;document.getElementById("zoom-cap").textContent=`${st.name} · ${cap}`;zoom.showModal();};
  gal.appendChild(b);}));
 zoom.addEventListener("click",e=>{if(e.target===zoom)zoom.close();});
