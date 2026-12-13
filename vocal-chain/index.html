@@ -11,9 +11,7 @@
 <link rel="icon" href="img/medal.webp">
 <link rel="canonical" href="https://hannibal-control.github.io/vocal-chain/">
 <meta property="og:url" content="https://hannibal-control.github.io/vocal-chain/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{
   --page:#16171b; --panel:#202228; --line:#30323a;
@@ -307,7 +305,7 @@ zoom.addEventListener("click",e=>{if(e.target===zoom)zoom.close();});
 /* Réglages de vente de ce produit (un produit = un paiement, une licence, tous ses formats). */
 const PRODUCT="Vocal Chain";
 const PRICE="25.00", SKU="HC-VOCAL";   /* prix USD et référence produit, visibles dans chaque paiement PayPal */
-const PAYPAL_ACCOUNT="";   /* email du compte PayPal Professionnel qui reçoit les paiements ; vide = vente fermée */
+const PAYPAL_LINK="";   /* lien de paiement PayPal à prix fixe créé dans le compte Professionnel (Liens et boutons de paiement) ; vide = vente fermée */
 const SALES_OPEN=false;    /* true seulement le jour de l'ouverture, après validation (statut, mentions, CGV) */
 const DEMO_WIN="../download/Hannibal-Vocal-Chain-Windows-Setup.exe";   /* installateur démo Windows (VST3 + Standalone) */
 const DEMO_MAC="";   /* installateur démo macOS signé et notarisé (VST3 + AU + Standalone), à renseigner au lancement Mac */
@@ -320,13 +318,11 @@ document.getElementById("spec-format").textContent=fmts.join(", ")+" (64-bit) an
 document.getElementById("spec-mac").textContent=DEMO_MAC?"macOS 11 or later, Intel and Apple Silicon (VST3, AU, standalone)":"In preparation (AU and VST3)";
 document.getElementById("spec-aax").textContent=AAX_READY?"AAX Native, Windows and macOS":"AAX coming soon, included with your licence";
 document.getElementById("formats-note").textContent=(DEMO_MAC?"Windows and macOS":"Windows")+" · "+fmts.join(" · ")+" · Standalone app included · The demo mutes for 2 seconds every minute until unlocked";
-const SITE=location.origin+location.pathname.replace(/[^/]*\/[^/]*$/,"");
-const payUrl=()=>"https://www.paypal.com/cgi-bin/webscr?"+new URLSearchParams({cmd:"_xclick",business:PAYPAL_ACCOUNT,
-  item_name:"Hannibal "+PRODUCT+" - licence 1.0 (all formats)",item_number:SKU,amount:PRICE,currency_code:"USD",
-  no_shipping:"1",no_note:"0",cn:"Email for your licence key, if different from your PayPal email",
-  return:SITE+"thanks/?p="+encodeURIComponent(PRODUCT),cancel_return:location.href.split("#")[0]}).toString();
+/* Seul un lien PayPal hébergé (prix fixé dans PayPal, non modifiable par l'acheteur) est accepté. */
+const PAY_OK=/^https:\/\/www\.paypal\.com\/ncp\/payment\/[A-Za-z0-9]+$/.test(PAYPAL_LINK);
+const payUrl=()=>PAYPAL_LINK;
 const note=document.getElementById("buy-note"), consent=document.getElementById("consent");
-if(SALES_OPEN&&PAYPAL_ACCOUNT){
+if(SALES_OPEN&&PAY_OK){
   document.querySelectorAll(".hero .buy").forEach(a=>{a.href="#buy";a.removeAttribute("aria-disabled");a.textContent="Buy · $"+PRICE.replace(".00","");});
   const fin=document.querySelector("#buy .buy");
   const sync=()=>{if(consent.checked){fin.href=payUrl();fin.target="_blank";fin.rel="noopener";fin.removeAttribute("aria-disabled");}
