@@ -52,6 +52,7 @@ a{color:inherit}
 .btn:hover{background:#e0bd73}
 .btn[aria-disabled="true"]{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold-deep);cursor:default}
 .btn.ghost{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold-deep)}
+.consent{display:block;max-width:640px;margin:18px auto 0;font-size:14px;color:var(--muted);text-align:left}.consent input{margin-right:8px;vertical-align:-2px}.consent a{color:var(--gold)}
 .btn.ghost:hover{background:rgba(232,187,92,.1)}
 .note{color:var(--muted);font-size:14px;margin-top:14px}
 .hero-shot{border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px #3a3d46,0 0 80px -20px rgba(60,200,240,.35)}
@@ -222,7 +223,8 @@ footer p{margin:0 0 6px}
       <a class="btn ghost demo demo-win" href="#" hidden download>Free demo · Windows</a>
       <a class="btn ghost demo demo-mac" href="#" hidden download>Free demo · macOS</a>
   </div>
-  <p class="note" id="buy-note">Sales open shortly. Payment through PayPal, by PayPal balance or card. Your download link is sent by email within 24 hours of payment.</p>
+  <label class="consent"><input type="checkbox" id="consent"> I want my licence key delivered right away and I acknowledge that, once it has been delivered, I lose my 14-day right of withdrawal. I have read and accept the <a href="../legal/#terms">terms of sale</a>.</label>
+  <p class="note" id="buy-note">Sales open shortly. Payment through PayPal, by PayPal balance or card. Your licence key is sent by email within 24 hours of payment.</p>
  </div>
 </section>
 </main>
@@ -239,6 +241,7 @@ footer p{margin:0 0 6px}
     <p>Publisher: Raphaël Ouni, France. Hosting: GitHub Pages, GitHub Inc., San Francisco, USA.</p>
     <p>The modules are inspired by the sound of classic studio hardware. They are original designs, not circuit emulations, and are not affiliated with any hardware maker.</p>
     <p>VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
+    <p><a href="../legal/#terms">Terms of sale</a> · <a href="../legal/#privacy">Privacy</a> · <a href="../legal/#notice">Legal notice</a></p>
   </div>
  </div>
 </footer>
@@ -303,7 +306,9 @@ zoom.addEventListener("click",e=>{if(e.target===zoom)zoom.close();});
 /* Settings: PayPal payment link, demo download page and contact address. */
 /* Réglages de vente de ce produit (un produit = un paiement, une licence, tous ses formats). */
 const PRODUCT="Vocal Chain";
-const PAYPAL_URL="https://www.paypal.me/hannibalcontrol/25USD";
+const PRICE="25.00", SKU="HC-VOCAL";   /* prix USD et référence produit, visibles dans chaque paiement PayPal */
+const PAYPAL_ACCOUNT="";   /* email du compte PayPal Professionnel qui reçoit les paiements ; vide = vente fermée */
+const SALES_OPEN=false;    /* true seulement le jour de l'ouverture, après validation (statut, mentions, CGV) */
 const DEMO_WIN="../download/Hannibal-Vocal-Chain-Windows-Setup.exe";   /* installateur démo Windows (VST3 + Standalone) */
 const DEMO_MAC="";   /* installateur démo macOS signé et notarisé (VST3 + AU + Standalone), à renseigner au lancement Mac */
 const AAX_READY=false;   /* passer à true quand l'AAX est validé : le même achat et la même clé le débloquent */
@@ -315,8 +320,21 @@ document.getElementById("spec-format").textContent=fmts.join(", ")+" (64-bit) an
 document.getElementById("spec-mac").textContent=DEMO_MAC?"macOS 11 or later, Intel and Apple Silicon (VST3, AU, standalone)":"In preparation (AU and VST3)";
 document.getElementById("spec-aax").textContent=AAX_READY?"AAX Native, Windows and macOS":"AAX coming soon, included with your licence";
 document.getElementById("formats-note").textContent=(DEMO_MAC?"Windows and macOS":"Windows")+" · "+fmts.join(" · ")+" · Standalone app included · The demo mutes for 2 seconds every minute until unlocked";
-if(PAYPAL_URL){document.querySelectorAll(".buy").forEach(a=>{a.href=PAYPAL_URL;a.target="_blank";a.rel="noopener";a.removeAttribute("aria-disabled");a.textContent="Buy with PayPal";});
-  document.getElementById("buy-note").textContent="Pay with PayPal (balance or card) and write "+PRODUCT+" in the payment note. Your personal licence key is sent to your PayPal email within 24 hours. One purchase unlocks every format of "+PRODUCT+" on Windows and macOS"+(AAX_READY?", AAX included":", AAX included when available")+". "+((DEMO_WIN||DEMO_MAC)?"It unlocks the free demo: no reinstall needed.":"The download link comes with your key.");}
+const SITE=location.origin+location.pathname.replace(/[^/]*\/[^/]*$/,"");
+const payUrl=()=>"https://www.paypal.com/cgi-bin/webscr?"+new URLSearchParams({cmd:"_xclick",business:PAYPAL_ACCOUNT,
+  item_name:"Hannibal "+PRODUCT+" - licence 1.0 (all formats)",item_number:SKU,amount:PRICE,currency_code:"USD",
+  no_shipping:"1",no_note:"0",cn:"Email for your licence key, if different from your PayPal email",
+  return:SITE+"thanks/?p="+encodeURIComponent(PRODUCT),cancel_return:location.href.split("#")[0]}).toString();
+const note=document.getElementById("buy-note"), consent=document.getElementById("consent");
+if(SALES_OPEN&&PAYPAL_ACCOUNT){
+  document.querySelectorAll(".hero .buy").forEach(a=>{a.href="#buy";a.removeAttribute("aria-disabled");a.textContent="Buy · $"+PRICE.replace(".00","");});
+  const fin=document.querySelector("#buy .buy");
+  const sync=()=>{if(consent.checked){fin.href=payUrl();fin.target="_blank";fin.rel="noopener";fin.removeAttribute("aria-disabled");}
+                  else{fin.href="#buy";fin.removeAttribute("target");fin.setAttribute("aria-disabled","true");}};
+  fin.textContent="Buy with PayPal"; consent.addEventListener("change",sync); sync();
+  fin.addEventListener("click",e=>{if(!consent.checked){e.preventDefault();consent.focus();}});
+  note.textContent="Secure payment with PayPal (balance or card). Your personal licence key is sent to your PayPal email within 24 hours. One purchase unlocks every format of "+PRODUCT+" on Windows and macOS"+(AAX_READY?", AAX included":", AAX included when available")+". It unlocks the free demo: no reinstall needed.";
+} else { consent.closest("label").hidden=true; }
 if(CONTACT_EMAIL){const m=document.getElementById("mail");m.href="mailto:"+CONTACT_EMAIL;m.textContent=CONTACT_EMAIL;document.getElementById("mail-line").hidden=false;}
 </script>
 </body>
