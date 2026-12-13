@@ -298,7 +298,7 @@ STAGES.forEach(st=>FACES[st.id].forEach(([f,cap])=>{const b=document.createEleme
 zoom.addEventListener("click",e=>{if(e.target===zoom)zoom.close();});
 
 /* Settings: PayPal payment link, demo download page and contact address. */
-const PAYPAL_URL="https://www.paypal.me/hannibalcontrol/25USD";
+const PAYPAL_URL="";   /* ventes fermées temporairement (13/12/2026) */
 const DEMO_URL="../download/Hannibal-Vocal-Chain-Windows-Setup.exe";
 const CONTACT_EMAIL="hannibalaudiocontrol@gmail.com";
 if(DEMO_URL){document.querySelectorAll(".demo").forEach(a=>{a.href=DEMO_URL;a.hidden=false;});}
