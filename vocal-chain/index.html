@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hannibal Vocal Chain — vocal plugin</title>
-<meta name="description" content="Hannibal Control is a complete vocal chain in one VST3 plugin: pitch correction with maqam scales, preamps, dynamic EQ, FET and opto compression, de-esser, saturation, doubler, effects and a true-peak limiter.">
+<meta name="description" content="Hannibal Vocal Chain is a complete vocal chain in one VST3 plugin: pitch correction with maqam scales, preamps, dynamic EQ, FET and opto compression, de-esser, saturation, doubler, effects and a true-peak limiter.">
 <meta property="og:title" content="Hannibal Vocal Chain">
 <meta property="og:description" content="A full vocal chain in one plugin. Windows VST3. $25.">
-<meta property="og:image" content="img/eq-dynamic.webp">
+<meta property="og:image" content="https://hannibal-control.pages.dev/vocal-chain/img/eq-dynamic.webp">
 <link rel="icon" href="img/medal.webp">
 <link rel="canonical" href="https://hannibal-control.pages.dev/vocal-chain/">
 <meta property="og:url" content="https://hannibal-control.pages.dev/vocal-chain/">
@@ -51,6 +51,8 @@ a{color:inherit}
 .btn[aria-disabled="true"]{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold-deep);cursor:default}
 .btn.ghost{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold-deep)}
 .specs .dl{margin:0 0 6px}.specs .dl a{color:var(--gold)}.specs .dl code{display:block;font-size:12px;color:var(--muted);word-break:break-all}#spec-dl>a{color:var(--muted);font-size:14px}
+.note a{color:var(--gold)}
+.testbar{position:sticky;top:0;z-index:50;background:#b3261e;color:#fff;text-align:center;font:700 14px/1 var(--sans);padding:10px;letter-spacing:.04em}
 .consent{display:block;max-width:640px;margin:18px auto 0;font-size:14px;color:var(--muted);text-align:left}.consent input{margin-right:8px;vertical-align:-2px}.consent a{color:var(--gold)}
 .btn.ghost:hover{background:rgba(232,187,92,.1)}
 .note{color:var(--muted);font-size:14px;margin-top:14px}
@@ -198,6 +200,7 @@ footer p{margin:0 0 6px}
     <h2>Starting points</h2>
     <p>Every factory preset sets up the whole chain for a style. Load one, then adjust.</p>
     <ul class="presets">
+      <li>Starter <span>clean vocal</span></li>
       <li>Rap <span>lead, female lead, old school, ad-libs</span></li>
       <li>Trap <span>modern lead, lead + tune, psychedelic hard tune</span></li>
       <li>Raï <span>modern lead, love + tune</span></li>
@@ -333,17 +336,29 @@ document.getElementById("spec-mac").textContent=DEMO_MAC?"macOS 11 or later, Int
 document.getElementById("spec-aax").textContent=AAX_READY?"AAX Native, Windows and macOS":"AAX coming soon, included with your licence";
 document.getElementById("formats-note").textContent=(DEMO_MAC?"Windows and macOS":"Windows")+" · "+fmts.join(" · ")+" · Standalone app included · The demo mutes for 2 seconds every minute until unlocked";
 /* Seul un lien PayPal hébergé (prix fixé dans PayPal, non modifiable par l'acheteur) est accepté. */
-const PAY_OK=/^https:\/\/www\.paypal\.com\/ncp\/payment\/[A-Za-z0-9]+$/.test(PAYPAL_LINK);
-const payUrl=()=>PAYPAL_LINK;
+/* MODE TEST (bac à sable PayPal, faux argent) : actif seulement hors de l'adresse de production
+   (ordinateur local ou adresse de déploiement <code>.hannibal-control.pages.dev) ET avec ?paytest dans l'adresse.
+   Sur hannibal-control.pages.dev, il est impossible à activer. Le lien de test vient de ce fichier, jamais de l'adresse. */
+const PAYPAL_TEST_LINK="";   /* lien créé dans le bac à sable : https://www.sandbox.paypal.com/ncp/links/create */
+const TEST_HOST=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||/^[a-z0-9-]+\.hannibal-control\.pages\.dev$/.test(location.hostname);
+const PAY_TEST=TEST_HOST&&new URLSearchParams(location.search).has("paytest");
+const LINK=PAY_TEST?PAYPAL_TEST_LINK:PAYPAL_LINK;
+const PAY_OK=PAY_TEST
+  ? /^(https:\/\/www\.sandbox\.paypal\.com\/ncp\/payment\/[A-Za-z0-9]+|http:\/\/localhost:\d+\/paypal-simule\/[\w.?=&%-]*)$/.test(LINK)
+  : /^https:\/\/www\.paypal\.com\/ncp\/payment\/[A-Za-z0-9]+$/.test(LINK);
+const payUrl=()=>LINK;
+if(PAY_TEST){const b=document.createElement("div");b.className="testbar";b.textContent="TEST MODE · PayPal sandbox · no real payment"+(PAY_OK?"":" · no test link set");document.body.prepend(b);
+  const m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.append(m);}
 const note=document.getElementById("buy-note"), consent=document.getElementById("consent");
-if(SALES_OPEN&&PAY_OK){
+if((SALES_OPEN||PAY_TEST)&&PAY_OK){
   document.querySelectorAll(".hero .buy").forEach(a=>{a.href="#buy";a.removeAttribute("aria-disabled");a.textContent="Buy · $"+PRICE.replace(".00","");});
   const fin=document.querySelector("#buy .buy");
   const sync=()=>{if(consent.checked){fin.href=payUrl();fin.target="_blank";fin.rel="noopener";fin.removeAttribute("aria-disabled");}
                   else{fin.href="#buy";fin.removeAttribute("target");fin.setAttribute("aria-disabled","true");}};
   fin.textContent="Buy with PayPal"; consent.addEventListener("change",sync); sync();
   fin.addEventListener("click",e=>{if(!consent.checked){e.preventDefault();consent.focus();}});
-  note.textContent="Secure payment with PayPal (balance or card). Your personal licence key is sent to your PayPal email within 24 hours. One purchase unlocks every format of "+PRODUCT+" on Windows and macOS"+(DEMO_MAC?"":" (macOS installer coming soon)")+(AAX_READY?", AAX included":", AAX included when available")+". It unlocks the free demo: no reinstall needed. Installation and activation guide: hannibal-control.pages.dev/help/";
+  note.textContent="Secure payment with PayPal (balance or card). Your personal licence key is sent to your PayPal email within 24 hours. One purchase unlocks every format of "+PRODUCT+" on Windows and macOS"+(DEMO_MAC?"":" (macOS installer coming soon)")+(AAX_READY?", AAX included":", AAX included when available")+". It unlocks the free demo: no reinstall needed. ";
+  {const h=document.createElement("a");h.href="../help/";h.textContent="Installation and activation guide";note.append(h,".");}
 } else { consent.closest("label").hidden=true; }
 if(CONTACT_EMAIL){const m=document.getElementById("mail");m.href="mailto:"+CONTACT_EMAIL;m.textContent=CONTACT_EMAIL;document.getElementById("mail-line").hidden=false;}
 </script>
