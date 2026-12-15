@@ -49,24 +49,30 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <body>
 <header class="wrap top">
   <a class="brand" href="../"><img src="../vocal-chain/img/medal.webp" alt=""><span>HANNIBAL CONTROL</span></a>
-  <nav aria-label="Page"><a href="../">All plugins</a><a href="../vocal-chain/">Vocal Chain</a><a href="../kick-chain/">Kick Chain</a></nav>
+  <nav aria-label="Page"><a href="../">All plugins</a><a href="../vocal-chain/">Vocal Chain</a><a href="../kick-chain/">Kick Chain</a><a href="../help/">Help</a></nav>
 </header>
 <main class="wrap doc">
 
 <h1 id="t">Thank you for your purchase</h1>
-<p>Your payment went through PayPal. Your personal licence key for <strong id="p">your plugin</strong> will be sent to your PayPal email address within 24 hours.</p>
+<p>Your payment went through PayPal. Your personal licence key for <strong id="p">your plugin</strong> will be sent by email within 24 hours.</p>
 <div class="box">
-<p><strong>While you wait:</strong> download and install the free demo from the product page if you have not already. When your key arrives, open the plugin, click <strong>DEMO - UNLOCK</strong>, type the email shown in the licence email and paste the key, then click <strong>UNLOCK</strong>. No reinstall needed.</p>
-<p>No email after 24 hours? Check your spam folder, then write to <a href="mailto:hannibalaudiocontrol@gmail.com">hannibalaudiocontrol@gmail.com</a> with your PayPal transaction number.</p>
+<h2 style="margin-top:0">What happens next</h2>
+<ol>
+<li><strong>Install the plugin</strong> if it is not done yet: the free download on the <a id="dl" href="../">product page</a> is the full plugin. Buying never requires a reinstall.</li>
+<li><strong>Wait for your licence email</strong> (within 24 hours), sent to your PayPal email address, or to the address you wrote in the PayPal note. It contains the email the key is made for and your 512-character key.</li>
+<li><strong>Activate</strong>: open the plugin, click <strong>DEMO - UNLOCK</strong>, type the email exactly as written in the licence email, paste the whole key, click <strong>UNLOCK</strong>. The message “Thank you! Your plugin is unlocked.” confirms it.</li>
+</ol>
+<p>Step by step, with where the files go and the usual fixes: <a href="../help/">installation &amp; activation guide</a> (<a href="../help/fr/">en français</a>).</p>
+<p>No email after 24 hours? Check your spam and “Promotions” folders, then write to <a href="mailto:hannibalaudiocontrol@gmail.com">hannibalaudiocontrol@gmail.com</a> with your PayPal transaction number.</p>
 </div>
 <p><a id="back" href="../">Back to the plugins</a></p>
 <script>
 const P={"Vocal Chain":["Hannibal Vocal Chain","../vocal-chain/"],"Kick Chain":["Hannibal Kick Chain","../kick-chain/"],"Mastering Chain":["Hannibal Mastering Chain","../mastering-chain/"]};
 const k=new URLSearchParams(location.search).get("p");
-if(P[k]){document.getElementById("p").textContent=P[k][0];const b=document.getElementById("back");b.href=P[k][1];b.textContent="Back to "+P[k][0];}
+if(P[k]){document.getElementById("p").textContent=P[k][0];const b=document.getElementById("back");b.href=P[k][1];b.textContent="Back to "+P[k][0];const d=document.getElementById("dl");d.href=P[k][1]+"#buy";d.textContent=P[k][0]+" page";}
 </script>
 
 </main>
-<footer><div class="wrap">Hannibal Control by Exod.Mkrz · <a href="../legal/#terms">Terms of sale</a> · <a href="../legal/#privacy">Privacy</a> · <a href="../legal/#notice">Legal notice</a></div></footer>
+<footer><div class="wrap">Hannibal Control by Exod.Mkrz · <a href="../help/">Help</a> · <a href="../legal/#terms">Terms of sale</a> · <a href="../legal/#privacy">Privacy</a> · <a href="../legal/#notice">Legal notice</a></div></footer>
 </body>
 </html>
