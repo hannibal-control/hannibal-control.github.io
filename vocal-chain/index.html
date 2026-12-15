@@ -113,7 +113,8 @@ footer p{margin:0 0 6px}
 @media (max-width:900px){
   .hero,.stage,.two,footer .wrap{grid-template-columns:1fr}
   .hero{gap:36px;padding-top:24px}
-  .top nav{display:none}
+  .top nav a:not(.nav-help){display:none}
+  .top nav a.nav-help{margin-left:0;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--bone)}
   .presets{columns:1}
   .flow .arrow{display:none}
 }
@@ -129,7 +130,7 @@ footer p{margin:0 0 6px}
 
 <header class="wrap top">
   <a class="brand" href="../"><img src="img/medal.webp" alt=""><span>HANNIBAL CONTROL</span></a>
-  <nav aria-label="Page"><a href="../">All plugins</a><a href="../kick-chain/">Kick Chain</a><a href="#chain">The chain</a><a href="#screens">Screens</a><a href="#specs">Specs</a><a href="#buy">Buy</a><a href="../help/">Help</a></nav>
+  <nav aria-label="Page"><a href="../">All plugins</a><a href="../kick-chain/">Kick Chain</a><a href="#chain">The chain</a><a href="#screens">Screens</a><a href="#specs">Specs</a><a href="#buy">Buy</a><a class="nav-help" href="../help/">Help</a></nav>
 </header>
 
 <main>

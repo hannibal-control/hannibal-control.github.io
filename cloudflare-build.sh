@@ -19,6 +19,16 @@ if [ -d download/1.0.0 ]; then
   done
 fi
 
+# les empreintes affichées sur les pages produits doivent être celles de SHA256.txt
+for page in vocal-chain kick-chain; do
+  for v in WIN MAC; do
+    f=$(sed -n "s/^const ${v}_FILE=\"\([^\"]*\)\".*/\1/p" "$page/index.html")
+    h=$(sed -n "s/.*${v}_SHA=\"\([0-9a-f]*\)\".*/\1/p" "$page/index.html")
+    [ -n "$f" ] && [ -n "$h" ] || { echo "ERREUR : $page : ${v}_FILE / ${v}_SHA introuvables"; exit 1; }
+    grep -qx "$h  $f" download/1.0.0/SHA256.txt || { echo "ERREUR : $page affiche une empreinte $v différente de SHA256.txt"; exit 1; }
+  done
+done
+
 # aucun ancien installateur ne doit être publié
 if [ -n "$(find dist/download -maxdepth 1 -type f 2>/dev/null)" ] || [ -n "$(find dist -name '*0.1.0*' 2>/dev/null)" ]; then
   echo "ERREUR : ancien installateur détecté dans dist"; exit 1

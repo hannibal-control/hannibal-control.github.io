@@ -69,7 +69,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <script>
 const P={"Vocal Chain":["Hannibal Vocal Chain","../vocal-chain/"],"Kick Chain":["Hannibal Kick Chain","../kick-chain/"],"Mastering Chain":["Hannibal Mastering Chain","../mastering-chain/"]};
 const k=new URLSearchParams(location.search).get("p");
-if(P[k]){document.getElementById("p").textContent=P[k][0];const b=document.getElementById("back");b.href=P[k][1];b.textContent="Back to "+P[k][0];const d=document.getElementById("dl");d.href=P[k][1]+"#buy";d.textContent=P[k][0]+" page";}
+/* page d'information uniquement : aucune licence n'est créée ni envoyée ici ; seuls les 3 noms prévus sont acceptés */
+if(k&&Object.prototype.hasOwnProperty.call(P,k)){document.getElementById("p").textContent=P[k][0];const b=document.getElementById("back");b.href=P[k][1];b.textContent="Back to "+P[k][0];const d=document.getElementById("dl");d.href=P[k][1]+"#buy";d.textContent=P[k][0]+" page";}
 </script>
 
 </main>
