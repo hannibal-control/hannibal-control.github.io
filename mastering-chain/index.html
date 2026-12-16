@@ -7,7 +7,7 @@
 <meta name="description" content="Hannibal Mastering Chain is a complete mastering chain in one VST3 plugin: dynamic EQ, resonance smoothing, multiband dynamics, passive EQ, bus and dual-stage compression, tape and tube colour, imager, clipper, true-peak limiter, plus tonal balance, reference A/B, device checker and loudness meter.">
 <meta property="og:title" content="Hannibal Mastering Chain">
 <meta property="og:description" content="A full mastering chain in one plugin. Windows VST3. $30.">
-<meta property="og:image" content="img/limit.webp">
+<meta property="og:image" content="https://hannibal-control.pages.dev/mastering-chain/img/limit-captured-414572a.jpg">
 <link rel="icon" href="img/medal.webp">
 <link rel="canonical" href="https://hannibal-control.github.io/mastering-chain/">
 <meta property="og:url" content="https://hannibal-control.github.io/mastering-chain/">
@@ -143,7 +143,7 @@ footer p{margin:0 0 6px}
     </div>
     <p class="note" id="formats-note">Windows · VST3 64-bit · Standalone app included · The demo mutes for 2 seconds every minute until unlocked</p>
   </div>
-  <div class="hero-shot"><img src="img/limit.webp" width="1520" height="716" alt="Hannibal Mastering Chain true-peak limiter with its scrolling gain reduction display"></div>
+  <div class="hero-shot"><img src="img/limit-captured-414572a.jpg" width="1216" height="573" alt="Hannibal Mastering Chain LIMIT L2 showing gain reduction during playback"></div>
 </section>
 
 <section class="chain" id="chain">
@@ -284,15 +284,16 @@ const btns=STAGES.map((s,i)=>{
   flow.appendChild(b);return b;
 });
 const FACES={eq:[["eq","Dynamic EQ and analyser"]],smooth:[["smooth","Resonance smoothing"]],promb:[["promb","Multiband dynamics"]],passive:[["passive","Passive EQ"]],ssl:[["ssl","Bus compressor"]],master:[["master","Dual-stage compressor"]],tape:[["tape","102 tape machine"],["tube","H2 tube amp"]],imager:[["imager-arc","Vectorscope · ARC"],["imager-dots","Vectorscope · DOTS"],["imager-liss","Vectorscope · LISS"]],clip:[["clip","Soft clipper"]],limit:[["limit","True-peak limiter"]],tonal:[["tonal","Tonal balance"]],ab:[["ab","Reference A/B"]],check:[["check","Playback checker"]],loud:[["loud","Loudness meter"]]};
-Object.values(FACES).flat().forEach(([f])=>{const im=new Image();im.src=`img/${f}.webp`;});
+const faceImage = f => f === "limit" || f === "tonal" ? "img/" + f + "-captured-414572a.jpg" : `img/${f}.webp`;
+Object.values(FACES).flat().forEach(([f])=>{const im=new Image();im.src=faceImage(f);});
 const views=document.getElementById("views");
-function showFace(f,cap,s){face.src=`img/${f}.webp`;face.alt=`Hannibal Mastering Chain, ${s.name}: ${cap}`;views.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));}
+function showFace(f,cap,s){face.src=faceImage(f);face.alt=`Hannibal Mastering Chain, ${s.name}: ${cap}`;views.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));}
 function show(i){
   const s=STAGES[i];
   btns.forEach((b,k)=>{b.setAttribute("aria-selected",k===i);b.tabIndex=k===i?0:-1;});
   document.documentElement.style.setProperty("--accent",s.c);
   const fs=FACES[s.id];
-  views.innerHTML=fs.length>1?fs.map(([f,cap])=>`<button type="button" data-f="${f}" aria-pressed="false"><img src="img/${f}.webp" alt="" width="1520" height="716"><span>${cap}</span></button>`).join(""):"";
+  views.innerHTML=fs.length>1?fs.map(([f,cap])=>`<button type="button" data-f="${f}" aria-pressed="false"><img src="${faceImage(f)}" alt="" width="1520" height="716"><span>${cap}</span></button>`).join(""):"";
   views.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>showFace(fs[k][0],fs[k][1],s));
   showFace(fs[0][0],fs[0][1],s);
   dn.textContent=s.name; di.textContent=s.insp;
@@ -301,8 +302,8 @@ function show(i){
 show(0);
 const gal=document.getElementById("gallery"),zoom=document.getElementById("zoom");
 STAGES.forEach(st=>FACES[st.id].forEach(([f,cap])=>{const b=document.createElement("button");b.type="button";
- b.innerHTML=`<img src="img/${f}.webp" width="1520" height="716" loading="lazy" alt="Hannibal Mastering Chain, ${st.name}: ${cap}"><span>${cap}<small>${st.name}</small></span>`;
- b.onclick=()=>{document.getElementById("zoom-img").src=`img/${f}.webp`;document.getElementById("zoom-img").alt=`${st.name}: ${cap}`;document.getElementById("zoom-cap").textContent=`${st.name} · ${cap}`;zoom.showModal();};
+ b.innerHTML=`<img src="${faceImage(f)}" width="1520" height="716" loading="lazy" alt="Hannibal Mastering Chain, ${st.name}: ${cap}"><span>${cap}<small>${st.name}</small></span>`;
+ b.onclick=()=>{document.getElementById("zoom-img").src=faceImage(f);document.getElementById("zoom-img").alt=`${st.name}: ${cap}`;document.getElementById("zoom-cap").textContent=`${st.name} · ${cap}`;zoom.showModal();};
  gal.appendChild(b);}));
 zoom.addEventListener("click",e=>{if(e.target===zoom)zoom.close();});
 

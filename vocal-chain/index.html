@@ -7,7 +7,7 @@
 <meta name="description" content="Hannibal Control is a complete vocal chain in one VST3 plugin: pitch correction with maqam scales, preamps, dynamic EQ, FET and opto compression, de-esser, saturation, doubler, effects and a true-peak limiter.">
 <meta property="og:title" content="Hannibal Vocal Chain">
 <meta property="og:description" content="A full vocal chain in one plugin. Windows VST3. $25.">
-<meta property="og:image" content="img/eq-dynamic.webp">
+<meta property="og:image" content="https://hannibal-control.pages.dev/vocal-chain/img/tune-c6d6fce.jpg">
 <link rel="icon" href="img/medal.webp">
 <link rel="canonical" href="https://hannibal-control.github.io/vocal-chain/">
 <meta property="og:url" content="https://hannibal-control.github.io/vocal-chain/">
@@ -143,7 +143,7 @@ footer p{margin:0 0 6px}
     </div>
     <p class="note" id="formats-note">Windows · VST3 64-bit · Standalone app included · The demo mutes for 2 seconds every minute until unlocked</p>
   </div>
-  <div class="hero-shot"><img src="img/eq-dynamic.webp" width="1220" height="700" alt="Hannibal Control dynamic EQ page with the analyzer and band panel open"></div>
+  <div class="hero-shot"><img src="img/tune-c6d6fce.jpg" width="976" height="560" alt="Hannibal Vocal Chain TUNE with ROBOT and NATURAL indicators"></div>
 </section>
 
 <section class="chain" id="chain">
@@ -154,7 +154,7 @@ footer p{margin:0 0 6px}
   <div class="flow" role="tablist" aria-label="Processing stages"></div>
 
   <div class="stage">
-    <div><figure><img id="face" src="img/tune.webp" width="1220" height="700" alt=""></figure>
+    <div><figure><img id="face" src="img/tune-c6d6fce.jpg" width="976" height="560" alt=""></figure>
     <div class="views" id="views" aria-label="Screens of this stage"></div></div>
     <div class="detail" role="tabpanel" aria-live="polite">
       <h3 id="d-name"></h3>
@@ -279,15 +279,16 @@ const btns=STAGES.map((s,i)=>{
   flow.appendChild(b);return b;
 });
 const FACES={"tune": [["tune", "Pitch correction"], ["tune-advanced", "Advanced settings"]], "rider": [["pre-rider", "Rider in the plugin"]], "pre": [["pre", "73 and VB preamps"]], "eq": [["eq-dynamic", "Dynamic band editing"], ["eq-resonance", "Resonance detection"]], "comp": [["comp", "Gate, 76 and 2A"]], "ds": [["ds", "De-esser"]], "sat": [["sat", "Six colour modules"]], "dbl": [["dbl", "Doubler and choir"]], "fx": [["fx-reverb", "Reverb"], ["fx-delay", "Delay"], ["fx-chorus", "Chorus"], ["fx-lofi", "Lo-fi"], ["fx-bender", "Bender"]], "limit": [["limit", "True-peak limiter"]]};
-Object.values(FACES).flat().forEach(([f])=>{const im=new Image();im.src=`img/${f}.webp`;});
+const faceImage = f => f === "tune" ? "img/tune-c6d6fce.jpg" : `img/${f}.webp`;
+Object.values(FACES).flat().forEach(([f])=>{const im=new Image();im.src=faceImage(f);});
 const views=document.getElementById("views");
-function showFace(f,cap,s){face.src=`img/${f}.webp`;face.alt=`Hannibal Control, ${s.name}: ${cap}`;views.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));}
+function showFace(f,cap,s){face.src=faceImage(f);face.alt=`Hannibal Control, ${s.name}: ${cap}`;views.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));}
 function show(i){
   const s=STAGES[i];
   btns.forEach((b,k)=>{b.setAttribute("aria-selected",k===i);b.tabIndex=k===i?0:-1;});
   document.documentElement.style.setProperty("--accent",s.c);
   const fs=FACES[s.id];
-  views.innerHTML=fs.length>1?fs.map(([f,cap])=>`<button type="button" data-f="${f}" aria-pressed="false"><img src="img/${f}.webp" alt="" width="1220" height="700"><span>${cap}</span></button>`).join(""):"";
+  views.innerHTML=fs.length>1?fs.map(([f,cap])=>`<button type="button" data-f="${f}" aria-pressed="false"><img src="${faceImage(f)}" alt="" width="1220" height="700"><span>${cap}</span></button>`).join(""):"";
   views.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>showFace(fs[k][0],fs[k][1],s));
   showFace(fs[0][0],fs[0][1],s);
   dn.textContent=s.name; di.textContent=s.insp;
@@ -296,8 +297,8 @@ function show(i){
 show(0);
 const gal=document.getElementById("gallery"),zoom=document.getElementById("zoom");
 STAGES.forEach(st=>FACES[st.id].forEach(([f,cap])=>{const b=document.createElement("button");b.type="button";
- b.innerHTML=`<img src="img/${f}.webp" width="1220" height="700" loading="lazy" alt="Hannibal Control, ${st.name}: ${cap}"><span>${cap}<small>${st.name}</small></span>`;
- b.onclick=()=>{document.getElementById("zoom-img").src=`img/${f}.webp`;document.getElementById("zoom-img").alt=`${st.name}: ${cap}`;document.getElementById("zoom-cap").textContent=`${st.name} · ${cap}`;zoom.showModal();};
+ b.innerHTML=`<img src="${faceImage(f)}" width="1220" height="700" loading="lazy" alt="Hannibal Control, ${st.name}: ${cap}"><span>${cap}<small>${st.name}</small></span>`;
+ b.onclick=()=>{document.getElementById("zoom-img").src=faceImage(f);document.getElementById("zoom-img").alt=`${st.name}: ${cap}`;document.getElementById("zoom-cap").textContent=`${st.name} · ${cap}`;zoom.showModal();};
  gal.appendChild(b);}));
 zoom.addEventListener("click",e=>{if(e.target===zoom)zoom.close();});
 
