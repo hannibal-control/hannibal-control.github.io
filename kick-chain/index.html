@@ -120,6 +120,14 @@ footer p{margin:0 0 6px}
   .flow button{padding:10px 11px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.format-panel{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line,#38323b);border-radius:12px;background:rgba(232,187,92,.05);color:var(--bone);font-size:14px}
+.format-panel h2{margin:0 0 8px;color:var(--gold,#e8bb5c);font:700 15px/1.35 var(--serif)}
+.format-panel ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;list-style:none;padding:0;margin:0}
+.format-panel li{padding:7px 9px;border:1px solid rgba(232,187,92,.24);border-radius:7px}
+.format-panel li strong,.format-panel li span{display:block}
+.format-panel li strong{color:var(--gold,#e8bb5c);letter-spacing:.06em}
+.format-panel li span,.format-panel p{color:var(--muted);line-height:1.45}
+.format-panel p{margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -141,6 +149,17 @@ footer p{margin:0 0 6px}
       <a class="btn ghost demo demo-win" href="#" hidden download>Free demo · Windows</a>
       <a class="btn ghost demo demo-mac" href="#" hidden download>Free demo · macOS</a>
     </div>
+  <section class="format-panel" aria-labelledby="plugin-formats">
+    <h2 id="plugin-formats">Plugin formats <span lang="fr">· Formats du plug-in</span></h2>
+    <ul>
+      <li><strong>VST3</strong><span>Windows 64-bit · Awaiting publication</span><span lang="fr">Windows 64 bits · En attente de publication</span><span>macOS · In preparation</span><span lang="fr">macOS · En préparation</span></li>
+      <li><strong>AU</strong><span>macOS · Qualification pending</span><span lang="fr">macOS · En attente de qualification</span></li>
+      <li><strong>AAX</strong><span>Pro Tools · Qualification pending</span><span lang="fr">Pro Tools · En attente de qualification</span></li>
+    </ul>
+    <p>No public download yet. <span lang="fr">Aucun téléchargement public pour le moment.</span></p>
+    <p>One purchase per product includes VST3, AU and AAX at no extra cost as each format becomes available.</p>
+    <p lang="fr">Un seul achat par produit donne accès aux formats VST3, AU et AAX, sans supplément dès leur disponibilité.</p>
+  </section>
     <p class="note" id="formats-note">Windows · VST3 64-bit · Standalone app included · The demo mutes for 2 seconds every minute until unlocked</p>
   </div>
   <div class="hero-shot"><img src="img/punch.webp" width="1220" height="700" alt="Hannibal Kick Chain PUNCH transient shaper"></div>
