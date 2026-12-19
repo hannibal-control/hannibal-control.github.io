@@ -145,7 +145,7 @@ footer p{margin:0 0 6px}
       <a class="btn ghost demo demo-win" href="#" hidden download>Free demo · Windows</a>
       <a class="btn ghost demo demo-mac" href="#" hidden download>Free demo · macOS</a>
     </div>
-    <p class="note" id="formats-note">Windows · VST3 64-bit · Standalone app included · The demo mutes for 2 seconds every minute until unlocked</p>
+    <p class="note" id="formats-note">Windows · VST3 64-bit · The demo mutes for 2 seconds every minute until unlocked</p>
   </div>
   <div class="hero-shot"><img src="img/eq-dynamic.webp" width="1220" height="700" alt="Hannibal Control dynamic EQ page with the analyzer and band panel open"></div>
 </section>
@@ -183,7 +183,7 @@ footer p{margin:0 0 6px}
   <div>
     <h2>Specifications</h2>
     <dl class="specs">
-      <dt>Format</dt><dd id="spec-format">VST3 (64-bit) and standalone app</dd>
+      <dt>Format</dt><dd id="spec-format">VST3 (64-bit)</dd>
       <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
       <dt>Tested in</dt><dd>FL Studio 21. Should run in any VST3 host.</dd>
       <dt>macOS</dt><dd id="spec-mac">In preparation (AU and VST3)</dd>
@@ -318,16 +318,16 @@ const SALES_OPEN=false;    /* true seulement le jour de l'ouverture, après vali
 const WIN_OPEN=true;
 const MAC_OPEN=false;   /* passer à true après le test sur un vrai Mac (Logic AU + hôte VST3) */
 const DL="../download/1.0.0/";
-const WIN_FILE="Hannibal-Vocal-Chain-1.0.0-Windows-Setup.exe", WIN_SHA="47a339915d4cee6e55948a489683d7e111afa42b0a1096115ce195b3a5063c63";
+const WIN_FILE="Hannibal-Vocal-Chain-1.0.0-Windows-Setup.exe", WIN_SHA="a67ea00ecae90e138c103e543dabb7eb8285aa82fe396b61c426d8f75891d789";
 const MAC_FILE="Hannibal-Vocal-Chain-1.0.0-macOS.pkg", MAC_SHA="0ad57cb617e63b70e169fe5b6918f5a75dadf28eb340b11a013d300f6614d243";
-const DEMO_WIN=WIN_OPEN?DL+WIN_FILE:"";   /* installateur Windows (VST3 + Standalone), non signé */
+const DEMO_WIN=WIN_OPEN?DL+WIN_FILE:"";   /* installateur Windows commercial (VST3 seul), non signé */
 const DEMO_MAC=MAC_OPEN?DL+MAC_FILE:"";   /* installateur macOS signé Developer ID et notarisé (VST3 + AU + Standalone) */
 const AAX_READY=false;   /* passer à true quand l'AAX est validé : le même achat et la même clé le débloquent */
 const CONTACT_EMAIL="hannibalaudiocontrol@gmail.com";
 const setDemo=(cls,url)=>{if(url)document.querySelectorAll(cls).forEach(a=>{a.href=url;a.hidden=false;});};
 setDemo(".demo-win",DEMO_WIN); setDemo(".demo-mac",DEMO_MAC);
 const fmts=["VST3"].concat(DEMO_MAC?["AU"]:[],AAX_READY?["AAX"]:[]);
-document.getElementById("spec-format").textContent=fmts.join(", ")+" (64-bit) and standalone app";
+document.getElementById("spec-format").textContent=fmts.join(", ")+" (64-bit)";
 document.getElementById("spec-mac").textContent=DEMO_MAC?"macOS 11 or later, Intel and Apple Silicon (VST3, AU, standalone)":"Coming soon (AU and VST3). The same licence will unlock it.";
 {const d=document.getElementById("spec-dl"); d.textContent="";
  [[DEMO_WIN,"Windows",WIN_FILE,WIN_SHA],[DEMO_MAC,"macOS",MAC_FILE,MAC_SHA]].forEach(([u,os,f,h])=>{if(!u)return;
@@ -335,7 +335,7 @@ document.getElementById("spec-mac").textContent=DEMO_MAC?"macOS 11 or later, Int
   const c=document.createElement("code");c.textContent="SHA-256 "+h;l.append(a,c);d.append(l);});
  const g=document.createElement("a");g.href="../help/#verify";g.textContent="How to check a download";d.append(g);}
 document.getElementById("spec-aax").textContent=AAX_READY?"AAX Native, Windows and macOS":"AAX coming soon, included with your licence";
-document.getElementById("formats-note").textContent=(DEMO_MAC?"Windows and macOS":"Windows")+" · "+fmts.join(" · ")+" · Standalone app included · The demo mutes for 2 seconds every minute until unlocked";
+document.getElementById("formats-note").textContent=(DEMO_MAC?"Windows and macOS":"Windows")+" · "+fmts.join(" · ")+" · The demo mutes for 2 seconds every minute until unlocked";
 /* Seul un lien PayPal hébergé (prix fixé dans PayPal, non modifiable par l'acheteur) est accepté. */
 /* MODE TEST (bac à sable PayPal, faux argent) : actif seulement hors de l'adresse de production
    (ordinateur local ou adresse de déploiement <code>.hannibal-control.pages.dev) ET avec ?paytest dans l'adresse.

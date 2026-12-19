@@ -59,12 +59,12 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <body>
 <header class="wrap top">
   <a class="brand" href="../../"><img src="../../vocal-chain/img/medal.webp" alt=""><span>HANNIBAL CONTROL</span></a>
-  <nav aria-label="Page"><a href="../../">Tous les plugins</a><a href="../../vocal-chain/">Vocal Chain</a><a href="../../kick-chain/">Kick Chain</a></nav>
+  <nav aria-label="Page"><a href="../../">Tous les plugins</a><a href="../../vocal-chain/">Vocal Chain</a><a href="../../kick-chain/">Kick Chain</a><a href="../../mastering-chain/">Mastering Chain</a></nav>
 </header>
 <main class="wrap doc">
 <p class="lang"><a href="../">English version</a></p>
-<h1>Hannibal Vocal Chain et Hannibal Kick Chain 1.0 — Guide d'utilisation</h1>
-<p>Ce guide couvre l'installation, l'activation, la démo gratuite et les problèmes courants, sous Windows et macOS. Les étapes sont les mêmes pour les deux plugins : remplacez simplement « Vocal Chain » par « Kick Chain ».</p>
+<h1>Hannibal Vocal Chain, Kick Chain et Mastering Chain 1.0 — Guide d'utilisation</h1>
+<p>Ce guide couvre l'installation, l'activation, la démo gratuite et les problèmes courants, sous Windows et macOS. Les étapes sont les mêmes pour chaque plugin : remplacez simplement « Vocal Chain » par « Kick Chain » ou « Mastering Chain ». Le Mastering Chain s'active avec une clé faite pour votre ordinateur : voir <a href="#mastering">§6b</a>.</p>
 <hr />
 <h2 id="start">1. Avant de commencer</h2>
 <table>
@@ -83,7 +83,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 </tr>
 <tr>
 <td>Formats</td>
-<td>VST3 (64 bits) + application autonome</td>
+<td>VST3 (64 bits)</td>
 <td>VST3, Audio Unit (AU) + application autonome</td>
 </tr>
 <tr>
@@ -98,13 +98,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 </tr>
 </tbody>
 </table>
-<p>Un achat = un produit (Vocal Chain <strong>ou</strong> Kick Chain), tous ses formats, Windows et macOS. Une clé Vocal Chain ne débloque pas le Kick Chain, et inversement.</p>
+<p>Un achat = un produit (Vocal Chain, Kick Chain <strong>ou</strong> Mastering Chain). Une clé ne débloque que le produit acheté.</p>
 <hr />
 <h2 id="path">2. Essayer, acheter, activer : le parcours complet</h2>
 <ol>
 <li><strong>Téléchargez</strong> l'installateur de votre système depuis la page du produit (<em>Free demo · Windows</em> ou <em>Free demo · macOS</em>). C'est le plugin complet.</li>
 <li><strong>Installez-le et essayez-le</strong> (§3, §4). La démo coupe le son 2 secondes par minute ; rien n'expire.</li>
 <li><strong>Achetez</strong> : sur la page du produit, cochez la case demandant la livraison immédiate de votre licence (vous renoncez ainsi au droit de rétractation de 14 jours dès la livraison de la clé), puis cliquez sur <strong>Buy with PayPal</strong>. Payez avec votre solde PayPal ou une carte ; le prix est fixé dans PayPal et ne peut pas être modifié.</li>
+<li><strong>Mastering Chain uniquement</strong> : envoyez-nous le code de votre ordinateur depuis le plugin (DEMO - UNLOCK › SEND MY CODE) avec votre numéro de commande PayPal (§6b).</li>
 <li><strong>E-mail de licence</strong> : sous 24 heures, vous recevez votre clé personnelle par e-mail, envoyée manuellement depuis hannibalaudiocontrol@gmail.com.</li>
 <li><strong>Activez</strong> (§6) : DEMO - UNLOCK › adresse e-mail › clé › UNLOCK. Aucune réinstallation, aucun compte, aucune connexion internet.</li>
 </ol>
@@ -115,9 +116,10 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <li>Lancez l'installateur téléchargé :</li>
 <li><code>Hannibal-Vocal-Chain-1.0.0-Windows-Setup.exe</code></li>
 <li><code>Hannibal-Kick-Chain-1.0.0-Windows-Setup.exe</code></li>
-<li><strong>« Windows a protégé votre ordinateur » (SmartScreen)</strong> : l'installateur n'est pas encore signé numériquement, Windows peut donc afficher cette fenêtre bleue. Cliquez sur <strong>Informations complémentaires</strong>, vérifiez que le nom du fichier est bien l'un des deux ci-dessus, puis cliquez sur <strong>Exécuter quand même</strong>.</li>
+<li><code>Hannibal-Mastering-Chain-1.0.0-Windows-Setup.exe</code></li>
+<li><strong>« Windows a protégé votre ordinateur » (SmartScreen)</strong> : l'installateur n'est pas encore signé numériquement, Windows peut donc afficher cette fenêtre bleue. Cliquez sur <strong>Informations complémentaires</strong>, vérifiez que le nom du fichier est bien l'un des trois ci-dessus, puis cliquez sur <strong>Exécuter quand même</strong>.</li>
 <li>Windows demande l'autorisation administrateur : cliquez sur <strong>Oui</strong> (les plugins s'installent dans un dossier système).</li>
-<li>Choisissez la langue, acceptez les notices, laissez les composants cochés (le VST3 est toujours installé, l'application autonome est facultative), puis cliquez sur <strong>Installer</strong>.</li>
+<li>Choisissez la langue, acceptez les notices, puis cliquez sur <strong>Installer</strong>. L'installateur Windows installe le plugin VST3.</li>
 </ol>
 <p><strong>Emplacement des fichiers</strong></p>
 <table>
@@ -130,11 +132,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <tbody>
 <tr>
 <td>Plugin VST3</td>
-<td><code>C:\Program Files\Common Files\VST3\Hannibal Vocal Chain.vst3</code> (ou <code>Hannibal Kick Chain.vst3</code>)</td>
-</tr>
-<tr>
-<td>Application autonome</td>
-<td><code>C:\Program Files\Hannibal Vocal Chain\</code> (ou <code>Hannibal Kick Chain\</code>), avec un raccourci dans le menu Démarrer</td>
+<td><code>C:\Program Files\Common Files\VST3\Hannibal Vocal Chain.vst3</code> (ou <code>Hannibal Kick Chain.vst3</code>, <code>Hannibal Mastering Chain.vst3</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -145,11 +143,12 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <li><strong>Cubase / Nuendo</strong> : Studio › Gestionnaire de plug-ins VST › <strong>Rescan</strong>.</li>
 <li><strong>Studio One</strong> : Options › Emplacements › Plug-ins VST › <strong>Réinitialiser la liste noire</strong>, puis redémarrez.</li>
 <li><strong>Reaper</strong> : Options › Preferences › Plug-ins › VST › <strong>Re-scan</strong>.</li>
-<li>Le plugin apparaît sous le nom <strong>Hannibal Vocal Chain</strong> ou <strong>Hannibal Kick Chain</strong> (fabricant : Hannibal Control).</li>
+<li>Le plugin apparaît sous le nom <strong>Hannibal Vocal Chain</strong>, <strong>Hannibal Kick Chain</strong> ou <strong>Hannibal Mastering Chain</strong> (fabricant : Hannibal Control).</li>
 </ol>
-<p><strong>Désinstallation (Windows)</strong> : Paramètres › Applications › <em>Hannibal Vocal Chain</em> (ou <em>Kick Chain</em>) › Désinstaller. Votre fichier de licence est conservé (voir §6) : une réinstallation reste activée.</p>
+<p><strong>Désinstallation (Windows)</strong> : Paramètres › Applications › <em>Hannibal Vocal Chain</em> (ou <em>Kick Chain</em>, <em>Mastering Chain</em>) › Désinstaller. Votre fichier de licence est conservé (voir §6) : une réinstallation reste activée.</p>
 <hr />
 <h2 id="macos">4. Installation sous macOS</h2>
+<p>La version macOS du Mastering Chain n'est pas encore disponible.</p>
 <ol>
 <li>Fermez votre DAW.</li>
 <li>Double-cliquez sur l'installateur :</li>
@@ -206,7 +205,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 </ul>
 <p>Pour activer :</p>
 <ol>
-<li>Ouvrez le plugin (dans votre DAW ou dans l'application autonome).</li>
+<li>Ouvrez le plugin dans votre DAW.</li>
 <li>Cliquez sur <strong>DEMO - UNLOCK</strong>.</li>
 <li>Saisissez l'<strong>adresse e-mail exactement comme dans l'e-mail de licence</strong> (les majuscules et les espaces avant ou après sont sans importance).</li>
 <li>Collez la <strong>clé entière</strong> d'un seul tenant : copiez-la depuis l'e-mail en une fois. Les tirets, espaces et retours à la ligne à l'intérieur de la clé sont ignorés.</li>
@@ -230,7 +229,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <tbody>
 <tr>
 <td>Windows</td>
-<td><code>%APPDATA%\Hannibal Control\vocal-chain.licence</code> (ou <code>kick-chain.licence</code>)</td>
+<td><code>%APPDATA%\Hannibal Control\vocal-chain.licence</code> (ou <code>kick-chain.licence</code>, <code>master-chain.licence</code>)</td>
 </tr>
 <tr>
 <td>macOS</td>
@@ -238,6 +237,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 </tr>
 </tbody>
 </table>
+<h3 id="mastering">6b. Mastering Chain : une clé pour votre ordinateur</h3>
+<p>Une clé Mastering Chain est faite pour un ordinateur. Le plugin affiche un code court qui identifie cet ordinateur.</p>
+<ol>
+<li>Ouvrez le Mastering Chain et cliquez sur <strong>DEMO - UNLOCK</strong>.</li>
+<li>Cliquez sur <strong>SEND MY CODE</strong> (ouvre un e-mail prérempli) ou sur <strong>COPY MY CODE</strong> et collez-le dans un e-mail à hannibalaudiocontrol@gmail.com. Ajoutez votre numéro de commande PayPal.</li>
+<li>Sous 24 heures, vous recevez l'e-mail et la clé faite pour ce code. Saisissez-les puis cliquez sur <strong>UNLOCK</strong>.</li>
+</ol>
+<p>Une réinstallation sur le même ordinateur garde le même code : votre clé reste valable. Pour un autre de vos ordinateurs, envoyez son code avec votre numéro de commande.</p>
 <p><strong>Conservez l'e-mail de licence</strong> : il vous servira après une réinstallation de Windows ou macOS ou un changement d'ordinateur. La licence est personnelle : merci de ne pas partager votre clé.</p>
 <hr />
 <h2 id="verify">7. Vérifier un téléchargement (facultatif)</h2>
@@ -253,7 +260,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <p><strong>« This key does not match this email. »</strong>
 - Utilisez l'adresse écrite dans l'e-mail de licence, pas une autre (par exemple votre adresse habituelle si celle de PayPal est différente).
 - Recollez la clé en entier : elle doit faire 512 caractères. Une clé coupée par votre messagerie (fin manquante) est refusée.
-- Vérifiez que la clé correspond au bon produit : une clé Vocal Chain ne débloque que le Vocal Chain, une clé Kick Chain que le Kick Chain.
+- Vérifiez que la clé correspond au bon produit : une clé ne débloque que le produit acheté. Une clé Mastering Chain ne fonctionne que sur l'ordinateur dont vous avez envoyé le code.
 - Toujours refusée ? Répondez à l'e-mail de licence avec une capture de la fenêtre UNLOCK et votre numéro de transaction PayPal.</p>
 <p><strong>Pas d'e-mail de licence après 24 heures</strong>
 Vérifiez vos dossiers « Indésirables » et « Promotions », puis écrivez à hannibalaudiocontrol@gmail.com avec votre numéro de transaction PayPal.</p>
