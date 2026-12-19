@@ -7,7 +7,7 @@ set -euo pipefail
 
 rm -rf dist
 mkdir dist
-tar --exclude=./.git --exclude=./dist --exclude=./download --exclude=./cloudflare-build.sh -cf - . | tar -xf - -C dist
+tar --exclude=./.git --exclude=./dist --exclude=./download --exclude=./cloudflare-build.sh --exclude=./functions -cf - . | tar -xf - -C dist
 
 if [ -d download/1.0.0 ]; then
   mkdir -p dist/download/1.0.0

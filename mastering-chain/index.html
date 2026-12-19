@@ -239,7 +239,7 @@ footer p{margin:0 0 6px}
       <a class="btn ghost demo demo-mac" href="#" hidden download>Free demo · macOS</a>
   </div>
   <label class="consent"><input type="checkbox" id="consent"> I want my licence key delivered right away and I acknowledge that, once it has been delivered, I lose my 14-day right of withdrawal. I have read and accept the <a href="../legal/#terms">terms of sale</a>.</label>
-  <p class="note" id="buy-note">Sales open shortly. Payment through PayPal, by PayPal balance or card. Your licence key is sent by email within 24 hours of payment.</p>
+  <p class="note" id="buy-note">Sales open shortly. Payment through PayPal, by PayPal balance or card. Your licence key appears right after payment.</p>
  </div>
 </section>
 </main>
@@ -261,6 +261,7 @@ footer p{margin:0 0 6px}
  </div>
 </footer>
 
+<script src="../buy.js"></script>
 <script>
 const STAGES = [
  {id:"eq", c:"#ffb45a", name:"Pro EQ", insp:"A precise parametric EQ, the same engine as the other Hannibal chains.",
@@ -331,7 +332,6 @@ zoom.addEventListener("click",e=>{if(e.target===zoom)zoom.close();});
 /* Réglages de vente de ce produit (un produit = un paiement, une licence, tous ses formats). */
 const PRODUCT="Mastering Chain";
 const PRICE="30.00", SKU="HC-MASTER";   /* prix USD et référence produit, visibles dans chaque paiement PayPal */
-const PAYPAL_LINK="https://www.paypal.com/paypalme/hannibalcontrol/"+PRICE+"USD";   /* compte PayPal personnel de Raphaël Ouni (PayPal.me) : montant pré-rempli, à vérifier à chaque vente ; nom du produit dans la note */
 const SALES_OPEN=false;    /* true seulement le jour de l'ouverture, après validation (statut, mentions, CGV) */
 /* Plateformes publiées : WIN_OPEN seul = démo et vente Windows ; MAC_OPEN=true quand l'installateur macOS sera prêt et testé. */
 const WIN_OPEN=true;
@@ -355,19 +355,7 @@ document.getElementById("spec-mac").textContent=DEMO_MAC?"macOS 11 or later, Int
  const g=document.createElement("a");g.href="../help/#verify";g.textContent="How to check a download";d.append(g);}
 document.getElementById("spec-aax").textContent=AAX_READY?"AAX Native, Windows and macOS":"AAX coming soon, included with your licence";
 document.getElementById("formats-note").textContent=(DEMO_MAC?"Windows and macOS":"Windows")+" · "+fmts.join(" · ")+" · The demo mutes for 2 seconds every minute until unlocked";
-/* Seul un lien PayPal hébergé (prix fixé dans PayPal, non modifiable par l'acheteur) est accepté. */
-const PAY_OK=/^https:\/\/www\.paypal\.com\/(ncp\/payment\/[A-Za-z0-9]+|paypalme\/hannibalcontrol\/\d+(\.\d\d)?USD)$/.test(PAYPAL_LINK);
-const payUrl=()=>PAYPAL_LINK;
-const note=document.getElementById("buy-note"), consent=document.getElementById("consent");
-if(SALES_OPEN&&PAY_OK){
-  document.querySelectorAll(".hero .buy").forEach(a=>{a.href="#buy";a.removeAttribute("aria-disabled");a.textContent="Buy · $"+PRICE.replace(".00","");});
-  const fin=document.querySelector("#buy .buy");
-  const sync=()=>{if(consent.checked){fin.href=payUrl();fin.target="_blank";fin.rel="noopener";fin.removeAttribute("aria-disabled");}
-                  else{fin.href="#buy";fin.removeAttribute("target");fin.setAttribute("aria-disabled","true");}};
-  fin.textContent="Buy with PayPal"; consent.addEventListener("change",sync); sync();
-  fin.addEventListener("click",e=>{if(!consent.checked){e.preventDefault();consent.focus();}});
-  note.textContent="Secure payment with PayPal (balance or card). In the PayPal note, write \u201c"+PRODUCT+"\u201d. After payment, send us your computer code from the plugin (DEMO - UNLOCK › SEND MY CODE) with your order number. Your key is sent within 24 hours and works on that computer only. It unlocks the free demo you installed: no reinstall needed.";
-} else { consent.closest("label").hidden=true; }
+HCBuy({product:PRODUCT,price:PRICE,sku:SKU,open:SALES_OPEN});   /* achat et licence automatique : ../buy.js */
 if(CONTACT_EMAIL){const m=document.getElementById("mail");m.href="mailto:"+CONTACT_EMAIL;m.textContent=CONTACT_EMAIL;document.getElementById("mail-line").hidden=false;}
 </script>
 </body>
