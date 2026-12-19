@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <tr>
 <td>Formats</td>
 <td>VST3 (64 bits), AAX dès sa disponibilité</td>
-<td>VST3, Audio Unit (AU) + application autonome</td>
+<td>VST3 et Audio Unit (AU)</td>
 </tr>
 <tr>
 <td>Pro Tools (AAX)</td>
@@ -148,14 +148,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <p><strong>Désinstallation (Windows)</strong> : Paramètres › Applications › <em>Hannibal Vocal Chain</em> (ou <em>Kick Chain</em>, <em>Mastering Chain</em>) › Désinstaller. Votre fichier de licence est conservé (voir §6) : une réinstallation reste activée.</p>
 <hr />
 <h2 id="macos">4. Installation sous macOS</h2>
-<p>La version macOS du Mastering Chain n'est pas encore disponible.</p>
 <ol>
 <li>Fermez votre DAW.</li>
 <li>Double-cliquez sur l'installateur :</li>
-<li><code>Hannibal-Vocal-Chain-1.0.0-macOS.pkg</code> <em>(sa fenêtre d'installation s'intitule « Hannibal Control 1.0.0 »)</em></li>
+<li><code>Hannibal-Vocal-Chain-1.0.0-macOS.pkg</code></li>
 <li><code>Hannibal-Kick-Chain-1.0.0-macOS.pkg</code></li>
+<li><code>Hannibal-Mastering-Chain-1.0.0-macOS.pkg</code></li>
 <li>Les installateurs sont signés par le développeur et notarisés par Apple : macOS les ouvre normalement. Suivez les étapes et saisissez le mot de passe de votre Mac quand il est demandé (dossiers de plugins du système).</li>
-<li>Le Vocal Chain permet de choisir les éléments (<strong>Personnaliser</strong>) : VST3, Audio Unit, application autonome. Le Kick Chain installe les trois.</li>
+<li>Chaque installateur installe le VST3 et l'Audio Unit.</li>
 </ol>
 <p><strong>Emplacement des fichiers</strong></p>
 <table>
@@ -174,10 +174,6 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <td>Audio Unit</td>
 <td><code>/Library/Audio/Plug-Ins/Components/</code></td>
 </tr>
-<tr>
-<td>Application autonome</td>
-<td><code>/Applications/</code></td>
-</tr>
 </tbody>
 </table>
 <ol>
@@ -186,7 +182,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <li><strong>Ableton Live, Cubase, Studio One, Reaper, FL Studio (Mac)</strong> : relancez la recherche VST3 (ou AU) comme sous Windows.</li>
 </ol>
 <p><strong>Désinstallation (macOS)</strong> : quittez votre DAW et placez ces éléments dans la Corbeille :
-<code>/Library/Audio/Plug-Ins/VST3/Hannibal Vocal Chain.vst3</code>, <code>/Library/Audio/Plug-Ins/Components/Hannibal Vocal Chain.component</code>, <code>/Applications/Hannibal Vocal Chain.app</code> (mêmes noms avec « Kick Chain »).</p>
+<code>/Library/Audio/Plug-Ins/VST3/Hannibal Vocal Chain.vst3</code>, <code>/Library/Audio/Plug-Ins/Components/Hannibal Vocal Chain.component</code> (mêmes noms avec « Kick Chain » ou « Mastering Chain »).</p>
 <hr />
 <h2 id="demo">5. La démo gratuite</h2>
 <p>Le fichier téléchargé sur le site <strong>est</strong> le plugin complet. Sans clé de licence, il fonctionne en mode démo :</p>
@@ -213,7 +209,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 </ol>
 <p>Ce que couvre l'activation :</p>
 <ul>
-<li>elle est enregistrée sur votre ordinateur, pour votre compte utilisateur, et partagée par tous les formats du même plugin (VST3, AU, application autonome) et tous vos DAW ;</li>
+<li>elle est enregistrée sur votre ordinateur, pour votre compte utilisateur, et partagée par tous les formats du même plugin (VST3, AU) et tous vos DAW ;</li>
 <li>les autres fenêtres du plugin déjà ouvertes se débloquent seules en quelques secondes ; sinon, fermez puis rouvrez la fenêtre du plugin ;</li>
 <li>sur un autre ordinateur (ou un autre compte utilisateur du même ordinateur), activez à nouveau avec la même adresse et la même clé ;</li>
 <li>aucune connexion internet n'est utilisée.</li>

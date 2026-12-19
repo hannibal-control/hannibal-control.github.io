@@ -338,7 +338,7 @@ const WIN_OPEN=true;
 const MAC_OPEN=false;   /* passer à true après le test sur un vrai Mac (Logic AU + hôte VST3) */
 const DL="../download/1.0.0/";
 const WIN_FILE="Hannibal-Vocal-Chain-1.0.0-Windows-Setup.exe", WIN_SHA="a872ae27503be4cd87a390b34718e732859c01698454ff2c9043354343df9f9b";
-const MAC_FILE="Hannibal-Vocal-Chain-1.0.0-macOS.pkg", MAC_SHA="0ad57cb617e63b70e169fe5b6918f5a75dadf28eb340b11a013d300f6614d243";
+const MAC_FILE="Hannibal-Vocal-Chain-1.0.0-macOS.pkg", MAC_SHA="2eece8396e86c7e9352c659606f2ffccc172de3e5d6fd70c4fa5925b07b92706";
 const DEMO_WIN=WIN_OPEN?DL+WIN_FILE:"";   /* installateur Windows commercial (VST3 seul), non signé */
 const DEMO_MAC=MAC_OPEN?DL+MAC_FILE:"";   /* installateur macOS signé Developer ID et notarisé (VST3 + AU + Standalone) */
 const AAX_READY=false;   /* passer à true quand l'AAX est validé : le même achat et la même clé le débloquent */
@@ -347,7 +347,7 @@ const setDemo=(cls,url)=>{if(url)document.querySelectorAll(cls).forEach(a=>{a.hr
 setDemo(".demo-win",DEMO_WIN); setDemo(".demo-mac",DEMO_MAC);
 const fmts=["VST3"].concat(DEMO_MAC?["AU"]:[],AAX_READY?["AAX"]:[]);
 document.getElementById("spec-format").textContent=fmts.join(", ")+" (64-bit)";
-document.getElementById("spec-mac").textContent=DEMO_MAC?"macOS 11 or later, Intel and Apple Silicon (VST3, AU, standalone)":"Coming soon (AU and VST3). The same licence will unlock it.";
+document.getElementById("spec-mac").textContent=DEMO_MAC?"macOS 11 or later, Intel and Apple Silicon (VST3 and AU)":"Coming soon (AU and VST3). The same licence will unlock it.";
 {const d=document.getElementById("spec-dl"); d.textContent="";
  [[DEMO_WIN,"Windows",WIN_FILE,WIN_SHA],[DEMO_MAC,"macOS",MAC_FILE,MAC_SHA]].forEach(([u,os,f,h])=>{if(!u)return;
   const l=document.createElement("div");l.className="dl";const a=document.createElement("a");a.href=u;a.setAttribute("download","");a.textContent=os+": "+f;
