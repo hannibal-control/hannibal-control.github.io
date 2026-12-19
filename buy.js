@@ -5,7 +5,7 @@
 (function(){
 "use strict";
 /* Compte PayPal qui reçoit les paiements (adresse e-mail principale du compte). Vide = ventes fermées. */
-const PAYPAL_BUSINESS = "";
+const PAYPAL_BUSINESS = "hannibalaudiocontrol@gmail.com";
 /* Bac à sable (faux argent), uniquement hors production avec ?paytest */
 const PAYPAL_TEST_BUSINESS = "";
 const ALPH="0123456789ABCDEFGHJKMNPQRSTVWXYZ", SRC="WBGMS";
