@@ -331,7 +331,7 @@ zoom.addEventListener("click",e=>{if(e.target===zoom)zoom.close();});
 /* Réglages de vente de ce produit (un produit = un paiement, une licence, tous ses formats). */
 const PRODUCT="Mastering Chain";
 const PRICE="30.00", SKU="HC-MASTER";   /* prix USD et référence produit, visibles dans chaque paiement PayPal */
-const PAYPAL_LINK="";   /* lien de paiement PayPal à prix fixe créé dans le compte Professionnel (Liens et boutons de paiement) ; vide = vente fermée */
+const PAYPAL_LINK="https://www.paypal.com/paypalme/hannibalcontrol/"+PRICE+"USD";   /* compte PayPal personnel de Raphaël Ouni (PayPal.me) : montant pré-rempli, à vérifier à chaque vente ; nom du produit dans la note */
 const SALES_OPEN=false;    /* true seulement le jour de l'ouverture, après validation (statut, mentions, CGV) */
 /* Plateformes publiées : WIN_OPEN seul = démo et vente Windows ; MAC_OPEN=true quand l'installateur macOS sera prêt et testé. */
 const WIN_OPEN=true;
@@ -356,7 +356,7 @@ document.getElementById("spec-mac").textContent=DEMO_MAC?"macOS 11 or later, Int
 document.getElementById("spec-aax").textContent=AAX_READY?"AAX Native, Windows and macOS":"AAX coming soon, included with your licence";
 document.getElementById("formats-note").textContent=(DEMO_MAC?"Windows and macOS":"Windows")+" · "+fmts.join(" · ")+" · The demo mutes for 2 seconds every minute until unlocked";
 /* Seul un lien PayPal hébergé (prix fixé dans PayPal, non modifiable par l'acheteur) est accepté. */
-const PAY_OK=/^https:\/\/www\.paypal\.com\/ncp\/payment\/[A-Za-z0-9]+$/.test(PAYPAL_LINK);
+const PAY_OK=/^https:\/\/www\.paypal\.com\/(ncp\/payment\/[A-Za-z0-9]+|paypalme\/hannibalcontrol\/\d+(\.\d\d)?USD)$/.test(PAYPAL_LINK);
 const payUrl=()=>PAYPAL_LINK;
 const note=document.getElementById("buy-note"), consent=document.getElementById("consent");
 if(SALES_OPEN&&PAY_OK){
@@ -366,7 +366,7 @@ if(SALES_OPEN&&PAY_OK){
                   else{fin.href="#buy";fin.removeAttribute("target");fin.setAttribute("aria-disabled","true");}};
   fin.textContent="Buy with PayPal"; consent.addEventListener("change",sync); sync();
   fin.addEventListener("click",e=>{if(!consent.checked){e.preventDefault();consent.focus();}});
-  note.textContent="Secure payment with PayPal (balance or card). After payment, send us your computer code from the plugin (DEMO - UNLOCK › SEND MY CODE) with your order number. Your key is sent within 24 hours and works on that computer only. It unlocks the free demo you installed: no reinstall needed.";
+  note.textContent="Secure payment with PayPal (balance or card). In the PayPal note, write \u201c"+PRODUCT+"\u201d. After payment, send us your computer code from the plugin (DEMO - UNLOCK › SEND MY CODE) with your order number. Your key is sent within 24 hours and works on that computer only. It unlocks the free demo you installed: no reinstall needed.";
 } else { consent.closest("label").hidden=true; }
 if(CONTACT_EMAIL){const m=document.getElementById("mail");m.href="mailto:"+CONTACT_EMAIL;m.textContent=CONTACT_EMAIL;document.getElementById("mail-line").hidden=false;}
 </script>
