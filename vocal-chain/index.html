@@ -212,7 +212,7 @@ footer p{margin:0 0 6px}
       <dt>Controls</dt><dd>Fine mouse-wheel steps, double-click to type a value, Alt+click to reset</dd>
       <dt>Downloads</dt><dd id="spec-dl">Windows and macOS installers, version 1.0.0</dd>
       <dt>Demo</dt><dd>Every feature, with 2 seconds of silence each minute until you enter your key</dd>
-      <dt>Licence</dt><dd>One user, your own computers. One purchase unlocks every format of this plugin, on Windows and macOS (and AAX when available). Offline activation, no account needed.</dd>
+      <dt>Licence</dt><dd>One user, one computer. One purchase includes VST3, AU and AAX as each format becomes available. The key is made for your computer: in the plugin, click DEMO - UNLOCK, then SEND MY CODE, and add your PayPal order number. On any other computer the plugin stays in demo mode. Offline activation, no account needed.</dd>
     </dl>
   </div>
   <div>
@@ -337,8 +337,8 @@ const SALES_OPEN=false;    /* true seulement le jour de l'ouverture, après vali
 const WIN_OPEN=true;
 const MAC_OPEN=false;   /* passer à true après le test sur un vrai Mac (Logic AU + hôte VST3) */
 const DL="../download/1.0.0/";
-const WIN_FILE="Hannibal-Vocal-Chain-1.0.0-Windows-Setup.exe", WIN_SHA="a872ae27503be4cd87a390b34718e732859c01698454ff2c9043354343df9f9b";
-const MAC_FILE="Hannibal-Vocal-Chain-1.0.0-macOS.pkg", MAC_SHA="2eece8396e86c7e9352c659606f2ffccc172de3e5d6fd70c4fa5925b07b92706";
+const WIN_FILE="Hannibal-Vocal-Chain-1.0.0-Windows-Setup.exe", WIN_SHA="35d9c11982244dca6405c068c2dc334a5807cad0f1b67d2851e8aeb05a2f4e7d";
+const MAC_FILE="Hannibal-Vocal-Chain-1.0.0-macOS.pkg", MAC_SHA="d15f0c98461f505542779b42865aa9ab98d2736d392141fcf6d552b6d6620fec";
 const DEMO_WIN=WIN_OPEN?DL+WIN_FILE:"";   /* installateur Windows commercial (VST3 seul), non signé */
 const DEMO_MAC=MAC_OPEN?DL+MAC_FILE:"";   /* installateur macOS signé Developer ID et notarisé (VST3 + AU + Standalone) */
 const AAX_READY=false;   /* passer à true quand l'AAX est validé : le même achat et la même clé le débloquent */
@@ -377,7 +377,7 @@ if((SALES_OPEN||PAY_TEST)&&PAY_OK){
                   else{fin.href="#buy";fin.removeAttribute("target");fin.setAttribute("aria-disabled","true");}};
   fin.textContent="Buy with PayPal"; consent.addEventListener("change",sync); sync();
   fin.addEventListener("click",e=>{if(!consent.checked){e.preventDefault();consent.focus();}});
-  note.textContent="Secure payment with PayPal (balance or card). Your personal licence key is sent to your PayPal email within 24 hours. One purchase unlocks every format of "+PRODUCT+" on Windows and macOS"+(DEMO_MAC?"":" (macOS installer coming soon)")+(AAX_READY?", AAX included":", AAX included when available")+". It unlocks the free demo: no reinstall needed. ";
+  note.textContent="Secure payment with PayPal (balance or card). After payment, send us your computer code from the plugin (DEMO - UNLOCK › SEND MY CODE) with your order number. Your key is sent within 24 hours and works on that computer only. It unlocks the free demo you installed: no reinstall needed. ";
   {const h=document.createElement("a");h.href="../help/";h.textContent="Installation and activation guide";note.append(h,".");}
 } else { consent.closest("label").hidden=true; }
 if(CONTACT_EMAIL){const m=document.getElementById("mail");m.href="mailto:"+CONTACT_EMAIL;m.textContent=CONTACT_EMAIL;document.getElementById("mail-line").hidden=false;}
