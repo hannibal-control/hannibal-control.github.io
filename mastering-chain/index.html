@@ -9,8 +9,8 @@
 <meta property="og:description" content="A full mastering chain in one plugin. Windows VST3. $30.">
 <meta property="og:image" content="https://hannibal-control.pages.dev/mastering-chain/img/limit-414572a-hip-hop.jpg">
 <link rel="icon" href="img/medal.webp">
-<link rel="canonical" href="https://hannibal-control.github.io/mastering-chain/">
-<meta property="og:url" content="https://hannibal-control.github.io/mastering-chain/">
+<link rel="canonical" href="https://hannibal-control.pages.dev/mastering-chain/">
+<meta property="og:url" content="https://hannibal-control.pages.dev/mastering-chain/">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{
@@ -128,6 +128,7 @@ footer p{margin:0 0 6px}
 .format-panel li strong{color:var(--gold,#e8bb5c);letter-spacing:.06em}
 .format-panel li span,.format-panel p{color:var(--muted);line-height:1.45}
 .format-panel p{margin:8px 0 0}
+.specs .dl{margin:0 0 6px}.specs .dl a{color:var(--gold)}.specs .dl code{display:block;font-size:12px;color:var(--muted);word-break:break-all}#spec-dl>a{color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -152,15 +153,14 @@ footer p{margin:0 0 6px}
   <section class="format-panel" aria-labelledby="plugin-formats">
     <h2 id="plugin-formats">Plugin formats <span lang="fr">· Formats du plug-in</span></h2>
     <ul>
-      <li><strong>VST3</strong><span>Windows 64-bit · Awaiting publication</span><span lang="fr">Windows 64 bits · En attente de publication</span><span>macOS · In preparation</span><span lang="fr">macOS · En préparation</span></li>
+      <li><strong>VST3</strong><span>Windows 64-bit · Available, free demo</span><span lang="fr">Windows 64 bits · Disponible, démo gratuite</span><span>macOS · In preparation</span><span lang="fr">macOS · En préparation</span></li>
       <li><strong>AU</strong><span>macOS · Qualification pending</span><span lang="fr">macOS · En attente de qualification</span></li>
       <li><strong>AAX</strong><span>Pro Tools · Qualification pending</span><span lang="fr">Pro Tools · En attente de qualification</span></li>
     </ul>
-    <p>No public download yet. <span lang="fr">Aucun téléchargement public pour le moment.</span></p>
-    <p>One purchase per product includes VST3, AU and AAX at no extra cost as each format becomes available.</p>
+        <p>One purchase per product includes VST3, AU and AAX at no extra cost as each format becomes available.</p>
     <p lang="fr">Un seul achat par produit donne accès aux formats VST3, AU et AAX, sans supplément dès leur disponibilité.</p>
   </section>
-    <p class="note" id="formats-note">Windows · VST3 64-bit · Standalone app included · The demo mutes for 2 seconds every minute until unlocked</p>
+    <p class="note" id="formats-note">Windows · VST3 64-bit · The demo mutes for 2 seconds every minute until unlocked</p>
   </div>
   <div class="hero-shot"><img src="img/limit-414572a-hip-hop.jpg" width="1216" height="573" alt="Hannibal Mastering Chain LIMIT L2 showing gain reduction during playback"></div>
 </section>
@@ -198,17 +198,18 @@ footer p{margin:0 0 6px}
   <div>
     <h2>Specifications</h2>
     <dl class="specs">
-      <dt>Format</dt><dd id="spec-format">VST3 (64-bit) and standalone app</dd>
+      <dt>Format</dt><dd id="spec-format">VST3 (64-bit)</dd>
       <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
       <dt>Host</dt><dd>Any VST3 host on Windows</dd>
       <dt>macOS</dt><dd id="spec-mac">In preparation (AU and VST3)</dd>
       <dt>Pro Tools</dt><dd id="spec-aax">AAX coming soon, included with your licence</dd>
+      <dt>Downloads</dt><dd id="spec-dl">Windows installer, version 1.0.0</dd>
       <dt>Presets</dt><dd>14 factory mastering chains, presets for each module and your own presets</dd>
       <dt>Workflow</dt><dd>A/B compare, undo / redo, bypass, mono check</dd>
       <dt>Meters</dt><dd>Always-visible strip: tonal balance, stereo image, loudness and dynamics</dd>
       <dt>Controls</dt><dd>Curves and bands adjusted directly with the mouse, double-click to reset</dd>
       <dt>Demo</dt><dd>Every feature, with 2 seconds of silence each minute until you enter your key</dd>
-      <dt>Licence</dt><dd>One user, your own computers. One purchase unlocks every format of this plugin, on Windows and macOS (and AAX when available). Offline activation, no account needed.</dd>
+      <dt>Licence</dt><dd>One user. One purchase includes VST3, AU and AAX as each format becomes available. The key is made for your computer: in the plugin, click DEMO - UNLOCK, then SEND MY CODE, and add your PayPal order number. Another computer of yours? Send its code too. Offline activation, no account needed.</dd>
     </dl>
   </div>
   <div>
@@ -332,17 +333,28 @@ const PRODUCT="Mastering Chain";
 const PRICE="30.00", SKU="HC-MASTER";   /* prix USD et référence produit, visibles dans chaque paiement PayPal */
 const PAYPAL_LINK="";   /* lien de paiement PayPal à prix fixe créé dans le compte Professionnel (Liens et boutons de paiement) ; vide = vente fermée */
 const SALES_OPEN=false;    /* true seulement le jour de l'ouverture, après validation (statut, mentions, CGV) */
-const DEMO_WIN="";   /* installateur démo Windows (VST3 + Standalone) */
-const DEMO_MAC="";   /* installateur démo macOS signé et notarisé (VST3 + AU + Standalone), à renseigner au lancement Mac */
+/* Plateformes publiées : WIN_OPEN seul = démo et vente Windows ; MAC_OPEN=true quand l'installateur macOS sera prêt et testé. */
+const WIN_OPEN=true;
+const MAC_OPEN=false;
+const DL="../download/1.0.0/";
+const WIN_FILE="Hannibal-Mastering-Chain-1.0.0-Windows-Setup.exe", WIN_SHA="47c5341e93ae5821e2950f966d12af2b5c8032ad6b014d8972b94ea120cac2f7";
+const MAC_FILE="", MAC_SHA="";
+const DEMO_WIN=WIN_OPEN?DL+WIN_FILE:"";   /* installateur Windows commercial (VST3 seul), commit c752deb, non signé */
+const DEMO_MAC=MAC_OPEN&&MAC_FILE?DL+MAC_FILE:"";
 const AAX_READY=false;   /* passer à true quand l'AAX est validé : le même achat et la même clé le débloquent */
 const CONTACT_EMAIL="hannibalaudiocontrol@gmail.com";
 const setDemo=(cls,url)=>{if(url)document.querySelectorAll(cls).forEach(a=>{a.href=url;a.hidden=false;});};
 setDemo(".demo-win",DEMO_WIN); setDemo(".demo-mac",DEMO_MAC);
 const fmts=["VST3"].concat(DEMO_MAC?["AU"]:[],AAX_READY?["AAX"]:[]);
-document.getElementById("spec-format").textContent=fmts.join(", ")+" (64-bit) and standalone app";
+document.getElementById("spec-format").textContent=fmts.join(", ")+" (64-bit)";
 document.getElementById("spec-mac").textContent=DEMO_MAC?"macOS 11 or later, Intel and Apple Silicon (VST3, AU, standalone)":"In preparation (AU and VST3)";
+{const d=document.getElementById("spec-dl"); d.textContent="";
+ [[DEMO_WIN,"Windows",WIN_FILE,WIN_SHA],[DEMO_MAC,"macOS",MAC_FILE,MAC_SHA]].forEach(([u,os,f,h])=>{if(!u)return;
+  const l=document.createElement("div");l.className="dl";const a=document.createElement("a");a.href=u;a.setAttribute("download","");a.textContent=os+": "+f;
+  const c=document.createElement("code");c.textContent="SHA-256 "+h;l.append(a,c);d.append(l);});
+ const g=document.createElement("a");g.href="../help/#verify";g.textContent="How to check a download";d.append(g);}
 document.getElementById("spec-aax").textContent=AAX_READY?"AAX Native, Windows and macOS":"AAX coming soon, included with your licence";
-document.getElementById("formats-note").textContent=(DEMO_MAC?"Windows and macOS":"Windows")+" · "+fmts.join(" · ")+" · Standalone app included · The demo mutes for 2 seconds every minute until unlocked";
+document.getElementById("formats-note").textContent=(DEMO_MAC?"Windows and macOS":"Windows")+" · "+fmts.join(" · ")+" · The demo mutes for 2 seconds every minute until unlocked";
 /* Seul un lien PayPal hébergé (prix fixé dans PayPal, non modifiable par l'acheteur) est accepté. */
 const PAY_OK=/^https:\/\/www\.paypal\.com\/ncp\/payment\/[A-Za-z0-9]+$/.test(PAYPAL_LINK);
 const payUrl=()=>PAYPAL_LINK;
@@ -354,7 +366,7 @@ if(SALES_OPEN&&PAY_OK){
                   else{fin.href="#buy";fin.removeAttribute("target");fin.setAttribute("aria-disabled","true");}};
   fin.textContent="Buy with PayPal"; consent.addEventListener("change",sync); sync();
   fin.addEventListener("click",e=>{if(!consent.checked){e.preventDefault();consent.focus();}});
-  note.textContent="Secure payment with PayPal (balance or card). Your personal licence key is sent to your PayPal email within 24 hours. One purchase unlocks every format of "+PRODUCT+" on Windows and macOS"+(AAX_READY?", AAX included":", AAX included when available")+". It unlocks the free demo: no reinstall needed.";
+  note.textContent="Secure payment with PayPal (balance or card). After payment, send us your computer code from the plugin (DEMO - UNLOCK › SEND MY CODE) with your order number. Your key is sent within 24 hours. The key unlocks the free demo you installed: no reinstall needed.";
 } else { consent.closest("label").hidden=true; }
 if(CONTACT_EMAIL){const m=document.getElementById("mail");m.href="mailto:"+CONTACT_EMAIL;m.textContent=CONTACT_EMAIL;document.getElementById("mail-line").hidden=false;}
 </script>

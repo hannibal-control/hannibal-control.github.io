@@ -1,0 +1,5 @@
+ee1fdfc81293f48cde245fefdfbf849284b2af482a6b8faf21426aaf118db5b7  Hannibal-Kick-Chain-1.0.0-Windows-Setup.exe
+a872ae27503be4cd87a390b34718e732859c01698454ff2c9043354343df9f9b  Hannibal-Vocal-Chain-1.0.0-Windows-Setup.exe
+47c5341e93ae5821e2950f966d12af2b5c8032ad6b014d8972b94ea120cac2f7  Hannibal-Mastering-Chain-1.0.0-Windows-Setup.exe
+64763ec0d8a5ae87c7a26bc0b82433bcd3e6256a81e5483bc1ce031d5dc231a2  Hannibal-Kick-Chain-1.0.0-macOS.pkg
+0ad57cb617e63b70e169fe5b6918f5a75dadf28eb340b11a013d300f6614d243  Hannibal-Vocal-Chain-1.0.0-macOS.pkg
