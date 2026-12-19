@@ -332,7 +332,7 @@ zoom.addEventListener("click",e=>{if(e.target===zoom)zoom.close();});
 /* Réglages de vente de ce produit (un produit = un paiement, une licence, tous ses formats). */
 const PRODUCT="Mastering Chain";
 const PRICE="30.00", SKU="HC-MASTER";   /* prix USD et référence produit, visibles dans chaque paiement PayPal */
-const SALES_OPEN=false;    /* true seulement le jour de l'ouverture, après validation (statut, mentions, CGV) */
+const SALES_OPEN=true;     /* true seulement le jour de l'ouverture, après validation (statut, mentions, CGV) */
 /* Plateformes publiées : WIN_OPEN seul = démo et vente Windows ; MAC_OPEN=true quand l'installateur macOS sera prêt et testé. */
 const WIN_OPEN=true;
 const MAC_OPEN=false;
