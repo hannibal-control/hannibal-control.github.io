@@ -12,10 +12,13 @@ tar --exclude=./.git --exclude=./dist --exclude=./download --exclude=./cloudflar
 if [ -d download/1.0.0 ]; then
   mkdir -p dist/download/1.0.0
   # Mastering Windows (44,5 Mio) : hébergé hors Cloudflare (voir _redirects) ; son empreinte reste dans SHA256.txt pour la page.
-  EXT="Hannibal-Mastering-Chain-1.0.0-Windows-Setup.exe"
-  [ ! -e "download/1.0.0/$EXT" ] || { echo "ERREUR : $EXT doit rester hors Cloudflare"; exit 1; }
-  grep -q "^/download/1.0.0/$EXT https://" _redirects || { echo "ERREUR : redirection de $EXT absente"; exit 1; }
-  ( cd download/1.0.0 && grep -v "  $EXT\$" SHA256.txt | sha256sum -c ) || { echo "ERREUR : empreinte SHA-256 différente, publication refusée"; exit 1; }
+  # Mastering macOS (91,7 Mio) : idem.
+  EXTS="Hannibal-Mastering-Chain-1.0.0-Windows-Setup.exe Hannibal-Mastering-Chain-1.0.0-macOS.pkg"
+  for EXT in $EXTS; do
+    [ ! -e "download/1.0.0/$EXT" ] || { echo "ERREUR : $EXT doit rester hors Cloudflare"; exit 1; }
+    grep -q "^/download/1.0.0/$EXT https://" _redirects || { echo "ERREUR : redirection de $EXT absente"; exit 1; }
+  done
+  ( cd download/1.0.0 && grep -v -e "  Hannibal-Mastering-Chain-1.0.0-Windows-Setup.exe\$" -e "  Hannibal-Mastering-Chain-1.0.0-macOS.pkg\$" SHA256.txt | sha256sum -c ) || { echo "ERREUR : empreinte SHA-256 différente, publication refusée"; exit 1; }
   for f in download/1.0.0/*; do
     s=$(stat -c %s "$f")
     [ "$s" -le 26214400 ] || { echo "ERREUR : $f dépasse 25 Mio (limite Cloudflare Pages)"; exit 1; }
@@ -28,7 +31,6 @@ for page in vocal-chain kick-chain mastering-chain; do
   for v in WIN MAC; do
     f=$(sed -n "s/^const ${v}_FILE=\"\([^\"]*\)\".*/\1/p" "$page/index.html")
     h=$(sed -n "s/.*${v}_SHA=\"\([0-9a-f]*\)\".*/\1/p" "$page/index.html")
-    [ "$page" = mastering-chain ] && [ "$v" = MAC ] && continue   # Mastering macOS (96 Mo) : hébergé hors Cloudflare, voir la page
     [ -n "$f" ] && [ -n "$h" ] || { echo "ERREUR : $page : ${v}_FILE / ${v}_SHA introuvables"; exit 1; }
     grep -qx "$h  $f" download/1.0.0/SHA256.txt || { echo "ERREUR : $page affiche une empreinte $v différente de SHA256.txt"; exit 1; }
   done
