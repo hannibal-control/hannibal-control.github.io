@@ -11,7 +11,11 @@ tar --exclude=./.git --exclude=./dist --exclude=./download --exclude=./cloudflar
 
 if [ -d download/1.0.0 ]; then
   mkdir -p dist/download/1.0.0
-  ( cd download/1.0.0 && sha256sum -c SHA256.txt ) || { echo "ERREUR : empreinte SHA-256 différente, publication refusée"; exit 1; }
+  # Mastering Windows (44,5 Mio) : hébergé hors Cloudflare (voir _redirects) ; son empreinte reste dans SHA256.txt pour la page.
+  EXT="Hannibal-Mastering-Chain-1.0.0-Windows-Setup.exe"
+  [ ! -e "download/1.0.0/$EXT" ] || { echo "ERREUR : $EXT doit rester hors Cloudflare"; exit 1; }
+  grep -q "^/download/1.0.0/$EXT https://" _redirects || { echo "ERREUR : redirection de $EXT absente"; exit 1; }
+  ( cd download/1.0.0 && grep -v "  $EXT\$" SHA256.txt | sha256sum -c ) || { echo "ERREUR : empreinte SHA-256 différente, publication refusée"; exit 1; }
   for f in download/1.0.0/*; do
     s=$(stat -c %s "$f")
     [ "$s" -le 26214400 ] || { echo "ERREUR : $f dépasse 25 Mio (limite Cloudflare Pages)"; exit 1; }

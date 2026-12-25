@@ -337,9 +337,9 @@ const SALES_OPEN=true;     /* true seulement le jour de l'ouverture, après vali
 const WIN_OPEN=true;
 const MAC_OPEN=false;
 const DL="../download/1.0.0/";
-const WIN_FILE="Hannibal-Mastering-Chain-1.0.0-Windows-Setup.exe", WIN_SHA="47c5341e93ae5821e2950f966d12af2b5c8032ad6b014d8972b94ea120cac2f7";
+const WIN_FILE="Hannibal-Mastering-Chain-1.0.0-Windows-Setup.exe", WIN_SHA="3532705b0eec7289f55d6327e1fc8507213301855fcb4c259a9ebc2b7a69f924";
 const MAC_FILE="Hannibal-Mastering-Chain-1.0.0-macOS.pkg", MAC_SHA="5b4dfa5f6ff4fbb462fb9597a44d567b2ce4c8e80739142563cab58740e5e133";   /* 96 Mo : trop gros pour Cloudflare Pages (25 Mio), hébergement à décider avant MAC_OPEN=true */
-const DEMO_WIN=WIN_OPEN?DL+WIN_FILE:"";   /* installateur Windows commercial (VST3 seul), commit c752deb, non signé */
+const DEMO_WIN=WIN_OPEN?DL+WIN_FILE:"";   /* installateur Windows commercial (VST3 seul), commit a2290f9, non signé ; hébergé sur hannibal-control.github.io (44,5 Mio > limite Cloudflare), redirection dans _redirects */
 const DEMO_MAC=MAC_OPEN&&MAC_FILE?DL+MAC_FILE:"";
 const AAX_READY=false;   /* passer à true quand l'AAX est validé : le même achat et la même clé le débloquent */
 const CONTACT_EMAIL="hannibalaudiocontrol@gmail.com";
