@@ -6,7 +6,7 @@
 <title>Hannibal Mastering Chain — mastering plugin</title>
 <meta name="description" content="Hannibal Mastering Chain is a complete mastering chain in one VST3 plugin: dynamic EQ, resonance smoothing, multiband dynamics, passive EQ, bus and dual-stage compression, tape and tube colour, imager, clipper, true-peak limiter, plus tonal balance, reference A/B, device checker and loudness meter.">
 <meta property="og:title" content="Hannibal Mastering Chain">
-<meta property="og:description" content="A full mastering chain in one plugin. Windows VST3. $30.">
+<meta property="og:description" content="A full mastering chain in one plugin. Windows VST3, macOS VST3 and AU. $30.">
 <meta property="og:image" content="https://hannibal-control.pages.dev/mastering-chain/img/limit-414572a-hip-hop.jpg">
 <link rel="icon" href="img/medal.webp">
 <link rel="canonical" href="https://hannibal-control.pages.dev/mastering-chain/">
@@ -153,14 +153,14 @@ footer p{margin:0 0 6px}
   <section class="format-panel" aria-labelledby="plugin-formats">
     <h2 id="plugin-formats">Plugin formats <span lang="fr">· Formats du plug-in</span></h2>
     <ul>
-      <li><strong>VST3</strong><span>Windows 64-bit · Available, free demo</span><span lang="fr">Windows 64 bits · Disponible, démo gratuite</span><span>macOS · In preparation</span><span lang="fr">macOS · En préparation</span></li>
-      <li><strong>AU</strong><span>macOS · Qualification pending</span><span lang="fr">macOS · En attente de qualification</span></li>
-      <li><strong>AAX</strong><span>Pro Tools · Qualification pending</span><span lang="fr">Pro Tools · En attente de qualification</span></li>
+      <li><strong>VST3</strong><span>Windows 64-bit · Available, free demo</span><span lang="fr">Windows 64 bits · Disponible, démo gratuite</span><span>macOS · Available, free demo</span><span lang="fr">macOS · Disponible, démo gratuite</span></li>
+      <li><strong>AU</strong><span>macOS · Available, free demo</span><span lang="fr">macOS · Disponible, démo gratuite</span></li>
+      <li><strong>AAX</strong><span>Pro Tools · Coming soon</span><span lang="fr">Pro Tools · Prochainement</span></li>
     </ul>
         <p>One purchase per product includes VST3, AU and AAX at no extra cost as each format becomes available.</p>
     <p lang="fr">Un seul achat par produit donne accès aux formats VST3, AU et AAX, sans supplément dès leur disponibilité.</p>
   </section>
-    <p class="note" id="formats-note">Windows · VST3 64-bit · The demo mutes for 2 seconds every minute until unlocked</p>
+    <p class="note" id="formats-note">Windows and macOS · VST3 · AU · The demo mutes for 2 seconds every minute until unlocked</p>
   </div>
   <div class="hero-shot"><img src="img/limit-414572a-hip-hop.jpg" width="1216" height="573" alt="Hannibal Mastering Chain LIMIT L2 showing gain reduction during playback"></div>
 </section>
@@ -198,10 +198,10 @@ footer p{margin:0 0 6px}
   <div>
     <h2>Specifications</h2>
     <dl class="specs">
-      <dt>Format</dt><dd id="spec-format">VST3 (64-bit)</dd>
+      <dt>Format</dt><dd id="spec-format">VST3, AU (64-bit)</dd>
       <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
-      <dt>Host</dt><dd>Any VST3 host on Windows</dd>
-      <dt>macOS</dt><dd id="spec-mac">In preparation (AU and VST3)</dd>
+      <dt>Host</dt><dd>Any VST3 host on Windows and macOS, any AU host on macOS</dd>
+      <dt>macOS</dt><dd id="spec-mac">macOS 11 or later, Intel and Apple Silicon (VST3 and AU)</dd>
       <dt>Pro Tools</dt><dd id="spec-aax">AAX coming soon, included with your licence</dd>
       <dt>Downloads</dt><dd id="spec-dl">Windows installer, version 1.0.0</dd>
       <dt>Presets</dt><dd>14 factory mastering chains, presets for each module and your own presets</dd>
@@ -335,7 +335,7 @@ const PRICE="30.00", SKU="HC-MASTER";   /* prix USD et référence produit, visi
 const SALES_OPEN=true;     /* true seulement le jour de l'ouverture, après validation (statut, mentions, CGV) */
 /* Plateformes publiées : WIN_OPEN seul = démo et vente Windows ; MAC_OPEN=true quand l'installateur macOS sera prêt et testé. */
 const WIN_OPEN=true;
-const MAC_OPEN=false;
+const MAC_OPEN=true;   /* ouverture commerciale macOS validée le 26/12/2026 */
 const DL="../download/1.0.0/";
 const WIN_FILE="Hannibal-Mastering-Chain-1.0.0-Windows-Setup.exe", WIN_SHA="3532705b0eec7289f55d6327e1fc8507213301855fcb4c259a9ebc2b7a69f924";
 const MAC_FILE="Hannibal-Mastering-Chain-1.0.0-macOS.pkg", MAC_SHA="2697c6a7187442e5be42f26902f857224bf6e78e0dba33a4e90f3bcffce091c3";   /* a2290f9, 91,7 Mio : hébergé sur hannibal-control.github.io (redirection dans _redirects) ; MAC_OPEN=true après le test sur un vrai Mac */

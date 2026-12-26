@@ -6,7 +6,7 @@
 <title>Hannibal Kick Chain — kick plugin</title>
 <meta name="description" content="Hannibal Kick Chain is a complete kick drum chain in one VST3 plugin: clean-up, sampler-style tuning with time stretch, punch, dynamic EQ, FET and tube compression, saturation, tuned sub, filter, effects, 3-band clipper and output tools.">
 <meta property="og:title" content="Hannibal Kick Chain">
-<meta property="og:description" content="A full kick chain in one plugin. Windows VST3. $25.">
+<meta property="og:description" content="A full kick chain in one plugin. Windows VST3, macOS VST3 and AU. $25.">
 <meta property="og:image" content="https://hannibal-control.pages.dev/kick-chain/img/punch.webp">
 <link rel="icon" href="img/medal.webp">
 <link rel="canonical" href="https://hannibal-control.pages.dev/kick-chain/">
@@ -156,14 +156,14 @@ footer p{margin:0 0 6px}
   <section class="format-panel" aria-labelledby="plugin-formats">
     <h2 id="plugin-formats">Plugin formats <span lang="fr">· Formats du plug-in</span></h2>
     <ul>
-      <li><strong>VST3</strong><span>Windows 64-bit · Available, free demo</span><span lang="fr">Windows 64 bits · Disponible, démo gratuite</span><span>macOS · In preparation</span><span lang="fr">macOS · En préparation</span></li>
-      <li><strong>AU</strong><span>macOS · Qualification pending</span><span lang="fr">macOS · En attente de qualification</span></li>
-      <li><strong>AAX</strong><span>Pro Tools · Qualification pending</span><span lang="fr">Pro Tools · En attente de qualification</span></li>
+      <li><strong>VST3</strong><span>Windows 64-bit · Available, free demo</span><span lang="fr">Windows 64 bits · Disponible, démo gratuite</span><span>macOS · Available, free demo</span><span lang="fr">macOS · Disponible, démo gratuite</span></li>
+      <li><strong>AU</strong><span>macOS · Available, free demo</span><span lang="fr">macOS · Disponible, démo gratuite</span></li>
+      <li><strong>AAX</strong><span>Pro Tools · Coming soon</span><span lang="fr">Pro Tools · Prochainement</span></li>
     </ul>
         <p>One purchase per product includes VST3, AU and AAX at no extra cost as each format becomes available.</p>
     <p lang="fr">Un seul achat par produit donne accès aux formats VST3, AU et AAX, sans supplément dès leur disponibilité.</p>
   </section>
-    <p class="note" id="formats-note">Windows · VST3 64-bit · The demo mutes for 2 seconds every minute until unlocked</p>
+    <p class="note" id="formats-note">Windows and macOS · VST3 · AU · The demo mutes for 2 seconds every minute until unlocked</p>
   </div>
   <div class="hero-shot"><img src="img/punch.webp" width="1220" height="700" alt="Hannibal Kick Chain PUNCH transient shaper"></div>
 </section>
@@ -201,10 +201,10 @@ footer p{margin:0 0 6px}
   <div>
     <h2>Specifications</h2>
     <dl class="specs">
-      <dt>Format</dt><dd id="spec-format">VST3 (64-bit)</dd>
+      <dt>Format</dt><dd id="spec-format">VST3, AU (64-bit)</dd>
       <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
       <dt>Tested in</dt><dd>FL Studio 21. Should run in any VST3 host.</dd>
-      <dt>macOS</dt><dd id="spec-mac">In preparation (AU and VST3)</dd>
+      <dt>macOS</dt><dd id="spec-mac">macOS 11 or later, Intel and Apple Silicon (VST3 and AU)</dd>
       <dt>Pro Tools</dt><dd id="spec-aax">AAX coming soon, included with your licence</dd>
       <dt>Presets</dt><dd>24 factory kick chains and your own presets</dd>
       <dt>Workflow</dt><dd>A/B compare, undo / redo, bypass, mono check, dry / processed mix</dd>
@@ -336,12 +336,12 @@ const SALES_OPEN=true;     /* true seulement le jour de l'ouverture, après vali
 /* Plateformes publiées, indépendantes l'une de l'autre : WIN_OPEN seul = démo et vente Windows ;
    MAC_OPEN=true ajoute l'installateur macOS (même achat, même clé). Une plateforme fermée n'est ni affichée ni proposée. */
 const WIN_OPEN=true;
-const MAC_OPEN=false;   /* passer à true après le test sur un vrai Mac (Logic AU + hôte VST3) */
+const MAC_OPEN=true;   /* ouverture commerciale macOS validée le 26/12/2026 */
 const DL="../download/1.0.0/";
 const WIN_FILE="Hannibal-Kick-Chain-1.0.0-Windows-Setup.exe", WIN_SHA="f2ab736f783937356d429f5cba3d509daa772c139c003c0aebee0e1e4f2d41ad";
 const MAC_FILE="Hannibal-Kick-Chain-1.0.0-macOS.pkg", MAC_SHA="ff9622513f438eed988d514d2b1d8d1eb98edf2ce5d0e8e4097344a072ff768e";
 const DEMO_WIN=WIN_OPEN?DL+WIN_FILE:"";   /* installateur Windows commercial (VST3 seul), non signé */
-const DEMO_MAC=MAC_OPEN?DL+MAC_FILE:"";   /* installateur macOS signé Developer ID et notarisé (VST3 + AU + Standalone) */
+const DEMO_MAC=MAC_OPEN?DL+MAC_FILE:"";   /* installateur macOS signé Developer ID et notarisé (VST3 + AU) */
 const AAX_READY=false;   /* passer à true quand l'AAX est validé : le même achat et la même clé le débloquent */
 const CONTACT_EMAIL="hannibalaudiocontrol@gmail.com";
 const setDemo=(cls,url)=>{if(url)document.querySelectorAll(cls).forEach(a=>{a.href=url;a.hidden=false;});};
