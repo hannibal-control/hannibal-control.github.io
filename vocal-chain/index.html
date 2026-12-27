@@ -132,9 +132,43 @@ footer p{margin:0 0 6px}
 .format-panel li strong{color:var(--gold,#e8bb5c);letter-spacing:.06em}
 .format-panel li span,.format-panel p{color:var(--muted);line-height:1.45}
 .format-panel p{margin:8px 0 0}
+
+/* ===== Maquette 27/12 : fond tamisé de toutes les faces + rendu plus qualitatif ===== */
+:root{--prod:#ff8c28;--prod-glow:rgba(255,140,40,.55)}
+body{background:#08080b!important}
+.bg-grid{position:fixed;inset:0;padding:10px;align-content:start;z-index:-2;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;pointer-events:none}
+.bg-grid img{width:100%;border-radius:8px;filter:saturate(.8)}
+.bg-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(900px 520px at 50% 18%,rgba(200,70,20,.30),transparent 70%),
+ linear-gradient(180deg,rgba(6,5,9,.80),rgba(6,5,9,.90) 40%,rgba(6,5,9,.94))}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(8,8,11,.92),rgba(8,8,11,.7));backdrop-filter:blur(10px)}
+.hero{padding:70px 0 90px}
+.medal{width:170px!important;height:170px!important;box-shadow:0 0 0 2px rgba(232,187,92,.55),0 0 90px 10px var(--prod-glow),0 18px 40px rgba(0,0,0,.75)!important}
+.hero .price,.final .price{color:var(--prod);font-family:var(--sans);font-weight:800;font-size:64px;text-shadow:0 0 28px var(--prod-glow),0 0 60px rgba(255,140,40,.35)}
+.final .price{font-size:84px}
+.hero-shot{box-shadow:0 50px 120px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.08),0 0 120px -30px var(--prod-glow)!important}
+.chain,.section{background:rgba(10,10,14,.55);backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.06)!important}
+.format-panel{background:rgba(255,140,40,.06)!important;border-color:rgba(255,140,40,.25)!important}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:34px!important}
+.gallery img{border-radius:12px!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -25px rgba(0,0,0,.95),0 0 70px -35px var(--prod-glow)!important;transition:transform .3s}
+.gallery button:hover img{transform:translateY(-4px)}
+.gallery span{font-size:17px!important;margin-top:12px!important}
+@media (max-width:900px){.gallery{grid-template-columns:1fr!important}.hero-shot{transform:none}.bg-grid{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.gallery img{transition:none}}
+
+.site-foot{background:rgba(6,6,9,.92);border-top:1px solid rgba(255,255,255,.08)!important;padding:56px 0 30px!important}
+.site-foot .foot-grid{display:grid!important;grid-template-columns:2fr 1fr 1fr 1fr!important;gap:40px!important;align-items:start}
+.site-foot h4{font:700 13px/1 var(--sans)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--bone)!important;margin:0 0 16px!important}
+.site-foot nav a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:15px}
+.site-foot nav a:hover{color:var(--prod)}
+.site-foot .foot-brand p{margin:14px 0 0;max-width:34ch}
+.site-foot .foot-base{display:block!important;margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.06);font-size:13px}
+.site-foot .foot-base p{margin:0 0 8px}
+@media (max-width:900px){.site-foot .foot-grid{grid-template-columns:1fr 1fr!important}.site-foot .foot-brand{grid-column:1/-1}}
 </style>
 </head>
 <body>
+<div class="bg-grid" aria-hidden="true"></div><div class="bg-veil" aria-hidden="true"></div>
 
 <header class="wrap top">
   <a class="brand" href="../"><img src="img/medal.webp" alt=""><span>HANNIBAL CONTROL</span></a>
@@ -251,20 +285,36 @@ footer p{margin:0 0 6px}
 </section>
 </main>
 
-<footer>
- <div class="wrap">
-  <div>
-    <h4>Contact</h4>
-    <p id="mail-line" hidden><a id="mail" href="#"></a></p>
+<footer class="site-foot">
+ <div class="wrap foot-grid">
+  <div class="foot-brand">
+    <a class="brand" href="../"><img src="img/medal.webp" alt=""><span>HANNIBAL CONTROL</span></a>
+    <p>Professional audio plugins for vocals, drums and mastering.</p>
     <p>Hannibal Control by Exod.Mkrz</p>
   </div>
-  <div>
-    <h4>Legal notice</h4>
-    <p>Publisher: Raphaël Ouni, France. Hosting: Cloudflare Pages, Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA.</p>
-    <p>The modules are inspired by the sound of classic studio hardware. They are original designs, not circuit emulations, and are not affiliated with any hardware maker.</p>
-    <p>VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
-    <p><a href="../help/">Help &amp; installation</a> · <a href="../legal/#terms">Terms of sale</a> · <a href="../legal/#privacy">Privacy</a> · <a href="../legal/#notice">Legal notice</a></p>
-  </div>
+  <nav aria-label="Plugins">
+    <h4>Plugins</h4>
+    <a href="../vocal-chain/">Vocal Chain</a>
+    <a href="../kick-chain/">Kick Chain</a>
+    <a href="../mastering-chain/">Mastering Chain</a>
+  </nav>
+  <nav aria-label="Support">
+    <h4>Support</h4>
+    <a href="../help/">Help &amp; installation</a>
+    <a href="../help/#verify">Check a download</a>
+    <p id="mail-line" hidden><a id="mail" href="#"></a></p>
+  </nav>
+  <nav aria-label="Legal">
+    <h4>Legal</h4>
+    <a href="../legal/#terms">Terms of sale</a>
+    <a href="../legal/#privacy">Privacy policy</a>
+    <a href="../legal/#notice">Legal notice</a>
+  </nav>
+ </div>
+ <div class="wrap foot-base">
+  <p>Publisher: Raphaël Ouni, France. Hosting: Cloudflare Pages, Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA.</p>
+  <p>The modules are inspired by the sound of classic studio hardware. They are original designs, not circuit emulations, and are not affiliated with any hardware maker. VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
+  <p>© 2026 Hannibal Control. All rights reserved.</p>
  </div>
 </footer>
 
@@ -357,6 +407,10 @@ document.getElementById("spec-aax").textContent=AAX_READY?"AAX Native, Windows a
 document.getElementById("formats-note").textContent=(DEMO_MAC?"Windows and macOS":"Windows")+" · "+fmts.join(" · ")+" · The demo mutes for 2 seconds every minute until unlocked";
 HCBuy({product:PRODUCT,price:PRICE,sku:SKU,open:SALES_OPEN});   /* achat et licence automatique : ../buy.js */
 if(CONTACT_EMAIL){const m=document.getElementById("mail");m.href="mailto:"+CONTACT_EMAIL;m.textContent=CONTACT_EMAIL;document.getElementById("mail-line").hidden=false;}
+</script>
+<script>
+(()=>{const g=document.querySelector(".bg-grid");const all=Object.values(FACES).flat().map(([f])=>faceImage(f));
+for(let i=0;i<44;i++){const im=new Image();im.src=all[i%all.length];im.alt="";im.loading="lazy";g.appendChild(im);}})();
 </script>
 </body>
 </html>
