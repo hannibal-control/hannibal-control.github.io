@@ -1,7 +1,8 @@
 // Notification de paiement PayPal (IPN) : vérifie le paiement auprès de PayPal, puis fabrique et enregistre la clé.
 import { PRODUCTS, canonicalCode, normEmail, validEmail, makeKey } from "../_licence.js";
+import { sendThanks } from "../_mail.js";
 const VERIFY = { live: "https://ipnpb.paypal.com/cgi-bin/webscr", sandbox: "https://ipnpb.sandbox.paypal.com/cgi-bin/webscr" };
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const raw = await request.text();
   const p = new URLSearchParams(raw);
   const mode = env.PAYPAL_ENV === "sandbox" ? "sandbox" : "live";
@@ -34,5 +35,6 @@ export async function onRequestPost({ request, env }) {
   const rec = { ...base, status: "ready", key };
   await env.LICENCES.put("order:" + order, JSON.stringify(rec));
   await env.LICENCES.put("txn:" + txn, order);
+  waitUntil(sendThanks(env, rec));   // mail de remerciement, après l'enregistrement de la clé ; un échec ne bloque rien
   return new Response("ok", { status: 200 });
 }
